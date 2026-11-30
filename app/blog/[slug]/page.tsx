@@ -5,6 +5,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ShareButtons from '@/components/ShareButtons'
 import JsonLd from '@/components/JsonLd'
+import PostAuthor from '@/components/PostAuthor'
 import { getPostBySlug, getAllPosts, getRelatedPosts, slugifyHeading, toIsoDate } from '@/lib/blog'
 import { pageMeta, SITE_URL } from '@/lib/seo'
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return pageMeta({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     ogTitle: post.title,
@@ -56,9 +57,15 @@ export default async function SinglePostPage({ params }: PageProps) {
         headline: post.title,
         description: post.excerpt,
         image: [post.image],
+        url: `${SITE_URL}/blog/${post.slug}`,
         datePublished: toIsoDate(post.date),
         dateModified: toIsoDate(post.date),
-        author: { '@type': 'Person', name: post.author.name, jobTitle: post.author.role },
+        author: {
+          '@type': 'Person',
+          name: post.author.name,
+          jobTitle: 'Product Expert',
+          worksFor: { '@id': `${SITE_URL}/#organization` },
+        },
         publisher: { '@id': `${SITE_URL}/#organization` },
         mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
         articleSection: post.category,
@@ -179,6 +186,7 @@ export default async function SinglePostPage({ params }: PageProps) {
                         <span>{rPost.category}</span>
                       </div>
                       <h3 className="blog-card-title">{rPost.title}</h3>
+                      <PostAuthor author={rPost.author} />
                     </div>
                   </a>
                 ))}

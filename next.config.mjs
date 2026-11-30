@@ -8,7 +8,11 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+  {
+    key: 'Content-Security-Policy',
+    // Only the Google Maps embed on /contact may be framed; nothing may frame this site.
+    value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'self' https://www.google.com https://maps.google.com; upgrade-insecure-requests",
+  },
 ]
 
 // GITHUB_PAGES=true builds a static copy for the GitHub Pages preview

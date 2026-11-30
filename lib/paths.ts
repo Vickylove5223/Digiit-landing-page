@@ -13,4 +13,4 @@ export function withBase(path: string): string {
 }
 
 export const STATIC_PREVIEW_FORM_MESSAGE =
-  'Online submissions are not available on this preview site. Please reach us on WhatsApp (0708 642 9380) or email support@digiit.ng.'
+  'Online submissions are not available on this preview site. Please reach us on WhatsApp (0708 642 9380) or email support@digiit.com.ng.'

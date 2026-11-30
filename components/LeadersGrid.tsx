@@ -11,6 +11,9 @@ type Leader = {
   lists?: { title: string; items: string[] }[]
 }
 
+// Photos served by fundit.com.ng (to be replaced with local copies once approved).
+const FUNDIT_IMG = 'https://fundit.com.ng/_next/image?url=%2Fleadership%2F'
+
 // Bios from the FUNDiT Finance team page (fundit.com.ng/teams).
 const LEADERS: Leader[] = [
   {
@@ -78,6 +81,47 @@ const LEADERS: Leader[] = [
       },
     ],
   },
+  {
+    name: 'Augustine Edet',
+    role: 'Independent Non-Executive Director (INED)',
+    photo: `${FUNDIT_IMG}edet.png&w=640&q=75`,
+    credentials: 'LL.M.',
+    bio: [
+      'A prized legal scholar with several academic and intellectual awards, and an experienced founder and co-owner with demonstrable experience in corporate and commercial law practice. He has a history of working in the banking, financial advisory and management consulting industries, and serves as an independent non-executive director on the board of a lender regulated by the Central Bank of Nigeria.',
+      'He is skilled in commercial law, corporate law, corporate governance, strategy and business advisory, corporate finance, venture capital, and international trade and investment consulting. A strong entrepreneurship professional with a Master of Laws (LL.M.), he has consulted for the World Bank, the IFC and several Central Banks in Africa on key financial sector reforms.',
+      'He is an alumnus of the Wits Business School, Johannesburg, and the London Business School Executive Management and Leadership programmes.',
+    ],
+  },
+  {
+    name: 'Eleazar Olumuyiwa Ogunmilade',
+    role: 'Independent Non-Executive Director (INED)',
+    photo: `${FUNDIT_IMG}ogunmolade.png&w=640&q=75`,
+    credentials: 'MBA | B.Sc. Political Science',
+    bio: [
+      'Eleazar Olumuyiwa Ogunmilade is a distinguished business and finance leader with over 30 years of experience spanning financial services, public administration and strategic consulting. Most recently, he served as the Managing Director and CEO of the Tafawa Balewa Square Management Board (TBSMB).',
+      'Mr. Ogunmilade is recognised for his expertise in treasury operations, corporate banking and personal income taxation. His professional strength lies in driving revenue growth through innovative relationship management and people-centric processes. An alumnus of the Lagos Business School, he holds an MBA and a B.Sc. in Political Science from the University of Ado-Ekiti.',
+    ],
+    lists: [
+      {
+        title: 'Leadership roles',
+        items: [
+          'Executive Chairman, Ekiti State Internal Revenue Service',
+          'Group MD/CEO, Fountain Holdings Limited (investment arm of the Ekiti State Government)',
+          'Pioneer MD/CEO, Oceanic Bank (The Gambia) Limited',
+          'Director General, Ekiti State Signage and Advertisement Agency',
+        ],
+      },
+    ],
+  },
+]
+
+// Management team from fundit.com.ng/teams (that page lists names and roles only).
+const MANAGEMENT: { name: string; role: string; photo: string }[] = [
+  { name: 'Olufemi Onabiyi', role: 'Head, Business Development', photo: `${FUNDIT_IMG}femi-new-crop.jpeg&w=640&q=75` },
+  { name: 'Tayo Ogunjobi', role: 'General Manager, Operations and Risk Management', photo: `${FUNDIT_IMG}gm-new.jpeg&w=640&q=75` },
+  { name: 'Ayodeji Adebayo', role: 'Chief Financial Officer', photo: `${FUNDIT_IMG}ayodeji-new.jpeg&w=640&q=75` },
+  { name: 'Olawale Babsalaam', role: 'Head, Human Resources', photo: `${FUNDIT_IMG}olawale-babsalaam-new.jpeg&w=640&q=75` },
+  { name: 'Bakrin Babalola', role: 'Head, Digital Lending', photo: `${FUNDIT_IMG}bakrin-2.jpeg&w=640&q=75` },
 ]
 
 const ArrowIcon = () => (
@@ -148,6 +192,7 @@ export default function LeadersGrid() {
 
   return (
     <>
+      <h3 className="fdt-team-group">Board of Directors</h3>
       <div className="fdt-leaders-grid">
         {LEADERS.map((l, i) => (
           <div key={l.name} className="fdt-leader-card">
@@ -168,6 +213,23 @@ export default function LeadersGrid() {
               >
                 <ArrowIcon />
               </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 className="fdt-team-group">Management team</h3>
+      <div className="fdt-leaders-grid">
+        {MANAGEMENT.map((m) => (
+          <div key={m.name} className="fdt-leader-card">
+            <div className="fdt-leader-photo-box">
+              <img src={m.photo} alt={m.name} className="fdt-leader-photo" loading="lazy" decoding="async" />
+            </div>
+            <div className="fdt-leader-meta">
+              <div>
+                <h3 className="fdt-leader-name">{m.name}</h3>
+                <p className="fdt-leader-role">{m.role}</p>
+              </div>
             </div>
           </div>
         ))}

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
-import { guardFormRequest, cleanText, EMAIL_RE, PHONE_RE, maskEmail, badRequest } from '@/lib/security'
+import { guardFormRequest, cleanText, cleanLine, oneOf, EMAIL_RE, PHONE_RE, maskEmail, badRequest } from '@/lib/security'
+
+const TOPICS = ['Book a demo', 'Partner with Digiit', 'Loan support', 'Something else'] as const
 
 export async function POST(request: Request) {
   try {
@@ -7,12 +9,13 @@ export async function POST(request: Request) {
     if ('response' in guarded) return guarded.response
     const { body } = guarded
 
-    const firstName = cleanText(body.firstName, 80)
-    const lastName = cleanText(body.lastName, 80)
-    const email = cleanText(body.email, 254)
-    const phone = cleanText(body.phone, 20)
-    const company = cleanText(body.company, 120)
+    const firstName = cleanLine(body.firstName, 80)
+    const lastName = cleanLine(body.lastName, 80)
+    const email = cleanLine(body.email, 254)
+    const phone = cleanLine(body.phone, 20)
+    const company = cleanLine(body.company, 120)
     const message = cleanText(body.message, 3000)
+    const topic = oneOf(body.topic, TOPICS) ?? 'Something else'
 
     if (!firstName || !email || !message) {
       return badRequest('First name, email address, and message are required.')
@@ -22,6 +25,7 @@ export async function POST(request: Request) {
 
     // TODO: deliver to CRM / email inbox. Until then, log without personal data.
     console.log('[Contact Form Submission Received]', {
+      topic,
       email: maskEmail(email),
       hasPhone: Boolean(phone),
       hasCompany: Boolean(company),

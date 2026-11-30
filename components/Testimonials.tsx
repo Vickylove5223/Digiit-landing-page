@@ -74,51 +74,69 @@ const testimonials: Testimonial[] = [
 export default function Testimonials() {
   const trackRef = useRef<HTMLDivElement>(null)
   const [isPaused, setIsPaused] = useState(false)
-  const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(true)
+  const [active, setActive] = useState(0)
+  const count = testimonials.length
 
-  const updateScrollButtons = useCallback(() => {
-    if (!trackRef.current) return
-    const { scrollLeft, scrollWidth, clientWidth } = trackRef.current
-    setCanScrollLeft(scrollLeft > 10)
-    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10)
+  // Distance between the starts of two neighbouring cards.
+  const getStep = useCallback(() => {
+    const cards = trackRef.current?.querySelectorAll<HTMLElement>('.stream-t-card')
+    if (!cards || cards.length < 2) return 0
+    return cards[1].offsetLeft - cards[0].offsetLeft
   }, [])
 
-  const scroll = (direction: 'left' | 'right') => {
-    if (!trackRef.current) return
-    const cardWidth = trackRef.current.querySelector('.stream-t-card')?.clientWidth || 380
-    const scrollAmount = (cardWidth + 24) * (direction === 'left' ? -1 : 1)
-    trackRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' })
+  // The cards are rendered twice. Once we scroll into the copy, jump back by exactly
+  // one set (instantly, so it looks identical): the carousel only ever moves forward.
+  const normalise = useCallback(() => {
+    const el = trackRef.current
+    const step = getStep()
+    if (!el || !step) return
+    const setWidth = step * count
+    if (el.scrollLeft >= setWidth - 2) {
+      el.style.scrollBehavior = 'auto'
+      el.scrollLeft -= setWidth
+      el.style.scrollBehavior = ''
+    }
+  }, [count, getStep])
+
+  const goTo = (index: number) => {
+    const el = trackRef.current
+    const step = getStep()
+    if (!el || !step) return
+    normalise()
+    el.scrollTo({ left: index * step, behavior: 'smooth' })
   }
 
-  // Auto-scroll loop that pauses on hover/focus
+  // Auto-advance forward, paused on hover/focus and for reduced-motion users.
   useEffect(() => {
     if (isPaused) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const interval = setInterval(() => {
-      if (!trackRef.current) return
-      const { scrollLeft, scrollWidth, clientWidth } = trackRef.current
-      if (scrollLeft + clientWidth >= scrollWidth - 20) {
-        trackRef.current.scrollTo({ left: 0, behavior: 'smooth' })
-      } else {
-        const cardWidth = trackRef.current.querySelector('.stream-t-card')?.clientWidth || 380
-        trackRef.current.scrollBy({ left: cardWidth + 24, behavior: 'smooth' })
-      }
+      const el = trackRef.current
+      const step = getStep()
+      if (!el || !step) return
+      normalise()
+      el.scrollBy({ left: step, behavior: 'smooth' })
     }, 4500)
-
     return () => clearInterval(interval)
-  }, [isPaused])
+  }, [isPaused, getStep, normalise])
 
+  // Track which card is in front (for the dots), and tidy up after manual swipes.
   useEffect(() => {
     const el = trackRef.current
     if (!el) return
-    updateScrollButtons()
-    el.addEventListener('scroll', updateScrollButtons, { passive: true })
-    window.addEventListener('resize', updateScrollButtons)
-    return () => {
-      el.removeEventListener('scroll', updateScrollButtons)
-      window.removeEventListener('resize', updateScrollButtons)
+    let settle: ReturnType<typeof setTimeout>
+    const onScroll = () => {
+      const step = getStep()
+      if (step) setActive(((Math.round(el.scrollLeft / step) % count) + count) % count)
+      clearTimeout(settle)
+      settle = setTimeout(normalise, 160)
     }
-  }, [updateScrollButtons])
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      el.removeEventListener('scroll', onScroll)
+      clearTimeout(settle)
+    }
+  }, [count, getStep, normalise])
 
   return (
     <section
@@ -131,57 +149,50 @@ export default function Testimonials() {
       onBlur={() => setIsPaused(false)}
     >
       <div className="wrap">
-        {/* Section Header with Navigation Arrows */}
         <div className="stream-t-header-wrap">
           <div className="stream-t-header">
             <h2>Trusted by Nigerian businesses</h2>
             <p className="sub">Real stories from companies and employees already on Digiit.</p>
           </div>
-
-          <div className="stream-t-nav" aria-label="Testimonials Navigation">
-            <button
-              type="button"
-              className="stream-t-arrow"
-              onClick={() => scroll('left')}
-              disabled={!canScrollLeft}
-              aria-label="Previous testimonial"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="stream-t-arrow"
-              onClick={() => scroll('right')}
-              disabled={!canScrollRight}
-              aria-label="Next testimonial"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </button>
-          </div>
         </div>
       </div>
 
-      {/* Stream-Style Full Width Horizontal Carousel Track */}
+      {/* Full-width horizontal carousel: the set is rendered twice for a seamless forward loop */}
       <div className="stream-t-carousel-wrap">
         <div className="stream-t-track" ref={trackRef}>
-          {testimonials.map((t, idx) => (
-            <article key={idx} className="stream-t-card">
-              <blockquote className="stream-t-quote">
-                {t.quote}
-              </blockquote>
-              <div className="stream-t-footer">
-                <img className="stream-t-avatar" src={t.avatar} alt="" width={44} height={44} loading="lazy" />
-                <span className="stream-t-author">
-                  <strong>{t.name}</strong> – {t.role}
-                </span>
-              </div>
-            </article>
-          ))}
+          {[...testimonials, ...testimonials].map((t, idx) => {
+            const isClone = idx >= count
+            return (
+              <article
+                key={idx}
+                className="stream-t-card"
+                aria-hidden={isClone || undefined}
+                {...(isClone ? { inert: true } : {})}
+              >
+                <blockquote className="stream-t-quote">{t.quote}</blockquote>
+                <div className="stream-t-footer">
+                  <img className="stream-t-avatar" src={t.avatar} alt="" width={44} height={44} loading="lazy" />
+                  <span className="stream-t-author">
+                    <strong>{t.name}</strong> – {t.role}
+                  </span>
+                </div>
+              </article>
+            )
+          })}
         </div>
+      </div>
+
+      <div className="stream-t-dots" role="group" aria-label="Choose a testimonial">
+        {testimonials.map((t, i) => (
+          <button
+            key={t.name}
+            type="button"
+            className={`stream-t-dot${i === active ? ' is-active' : ''}`}
+            aria-label={`Show testimonial ${i + 1} of ${count}: ${t.name}`}
+            aria-current={i === active ? 'true' : undefined}
+            onClick={() => goTo(i)}
+          />
+        ))}
       </div>
     </section>
   )

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import {
   guardFormRequest,
   cleanText,
+  cleanLine,
   cleanNumber,
   oneOf,
   EMAIL_RE,
@@ -41,13 +42,13 @@ export async function POST(request: Request) {
     const mode = oneOf(body.mode, ['employer', 'employee'] as const)
     if (!mode) return badRequest('Invalid application mode selected.')
 
-    const name = cleanText(body.name, 120)
-    const email = cleanText(body.email, 254)
-    const phone = cleanText(body.phone, 20)
+    const name = cleanLine(body.name, 120)
+    const email = cleanLine(body.email, 254)
+    const phone = cleanLine(body.phone, 20)
 
     if (mode === 'employer') {
-      const company = cleanText(body.company, 160)
-      const location = cleanText(body.location, 120)
+      const company = cleanLine(body.company, 160)
+      const location = cleanLine(body.location, 120)
       const notes = cleanText(body.notes, 2000)
       const staff = oneOf(body.staff, STAFF) ?? '50–199'
       const timeline = oneOf(body.timeline, TIMELINE) ?? 'Immediately (Within 48 hours)'
@@ -75,11 +76,11 @@ export async function POST(request: Request) {
       })
     }
 
-    const employer = cleanText(body.employer, 160)
+    const employer = cleanLine(body.employer, 160)
     const salaryRange = oneOf(body.salaryRange, SALARY) ?? '₦150,000 – ₦400,000'
     const purpose = oneOf(body.purpose, PURPOSE) ?? 'Other Emergency'
     const partnerStatus = oneOf(body.partnerStatus, PARTNER) ?? 'Not sure, please verify with my HR'
-    const loanAmount = cleanNumber(body.loanAmount, 10_000, 10_000_000)
+    const loanAmount = cleanNumber(body.loanAmount, 100_000, 50_000_000)
     const tenor = cleanNumber(body.tenor, 1, 24)
 
     if (!name || !email || !phone || !employer) {

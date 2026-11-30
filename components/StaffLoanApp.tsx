@@ -17,13 +17,13 @@ function LoanRequestPhone() {
 
         <div className="lr-eligible">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
-          You can borrow up to <b>₦10,000,000</b>
+          You can borrow up to <b>₦50,000,000</b>
         </div>
 
         <p className="lr-label">How much do you need?</p>
         <p className="lr-amount"><small>₦</small>8,150,000</p>
         <div className="lr-slider"><i /><b /></div>
-        <div className="lr-range"><span>₦10,000</span><span>₦10,000,000</span></div>
+        <div className="lr-range"><span>₦100,000</span><span>₦50,000,000</span></div>
 
         <p className="lr-label">Repay over</p>
         <div className="lr-chips">

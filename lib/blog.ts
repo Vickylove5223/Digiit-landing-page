@@ -7,6 +7,8 @@ export interface Author {
 export interface BlogPost {
   slug: string
   title: string
+  /** Shorter title for search results (keep under ~50 chars). Falls back to title. */
+  seoTitle?: string
   excerpt: string
   category: 'Financial Wellness' | 'HR & Retention' | 'Fintech & Security' | 'Guides'
   author: Author
@@ -33,6 +35,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'salary-backed-loans-vs-predatory-loan-apps',
     title: 'Why Salary-Backed Workplace Loans Are Eradicating Predatory Loan Sharks Across Nigeria',
+    seoTitle: 'Salary-Backed Loans vs Predatory Loan Apps',
     excerpt: 'How employer-sponsored financial benefits are rescuing hard-working professionals from extortionate interest traps and contact-shaming defamation.',
     category: 'Financial Wellness',
     author: {
@@ -84,6 +87,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'reducing-employee-turnover-with-financial-benefits',
     title: 'The Hidden Cause of Employee Attrition: Why Financial Stress Drives Your Best Talent Away',
+    seoTitle: 'How Financial Stress Drives Employee Attrition',
     excerpt: 'How workplace financial wellness prevents staff turnover.',
     category: 'HR & Retention',
     author: {
@@ -130,6 +134,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'ndpr-compliance-in-workplace-fintech',
     title: 'Data Privacy in Corporate Lending: What Every Nigerian HR Director Must Know About NDPR',
+    seoTitle: 'NDPR and Staff Loans: A Guide for HR Directors',
     excerpt: 'Navigating the Nigeria Data Protection Act 2023: why traditional staff loan paper trails risk regulatory penalties and how bank-grade portals safeguard your enterprise.',
     category: 'Fintech & Security',
     author: {
@@ -178,6 +183,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'budgeting-and-managing-cash-flow-between-paydays',
     title: 'The Modern Nigerian Salary Earner’s Guide to Managing Cash Flow in an Inflationary Economy',
+    seoTitle: 'Managing Cash Flow on a Nigerian Salary',
     excerpt: 'Practical budgeting strategies, how to handle unexpected emergencies responsibly, and when using a salary-backed loan makes sound financial sense.',
     category: 'Guides',
     author: {

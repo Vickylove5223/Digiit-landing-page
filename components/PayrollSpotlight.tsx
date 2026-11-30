@@ -55,20 +55,22 @@ export default function PayrollSpotlight() {
             <div className="pv-card pv-protect">
               {/* decorative pattern: rings + shields */}
               <svg className="pv-protect__art" width="190" height="120" viewBox="0 0 190 120" fill="none" aria-hidden="true">
-                <circle cx="140" cy="60" r="34" stroke="#c7d2fe" strokeWidth="1.5" />
-                <circle cx="140" cy="60" r="52" stroke="#dbe2fe" strokeWidth="1.5" />
-                <circle cx="140" cy="60" r="72" stroke="#e8ecff" strokeWidth="1.5" />
-                <path d="M140 42l14 5.5v10c0 8.6-5.9 14.8-14 17.5-8.1-2.7-14-8.9-14-17.5v-10L140 42z" fill="#2a3a8f" />
+                <circle cx="140" cy="60" r="34" stroke="#f9b9b6" strokeWidth="1.5" />
+                <circle cx="140" cy="60" r="52" stroke="#fbd3d1" strokeWidth="1.5" />
+                <circle cx="140" cy="60" r="72" stroke="#fde6e5" strokeWidth="1.5" />
+                <path d="M140 42l14 5.5v10c0 8.6-5.9 14.8-14 17.5-8.1-2.7-14-8.9-14-17.5v-10L140 42z" fill="#ef3932" />
                 <path d="M134 59l4.5 4.5 8-8.5" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M84 22l5 2v3.6c0 3.1-2.1 5.3-5 6.3-2.9-1-5-3.2-5-6.3V24l5-2z" fill="#c7d2fe" />
-                <path d="M182 96l4 1.6v2.9c0 2.5-1.7 4.3-4 5.1-2.3-.8-4-2.6-4-5.1v-2.9l4-1.6z" fill="#c7d2fe" />
-                <circle cx="96" cy="92" r="3" fill="#dbe2fe" />
-                <circle cx="176" cy="20" r="3" fill="#dbe2fe" />
+                <path d="M84 22l5 2v3.6c0 3.1-2.1 5.3-5 6.3-2.9-1-5-3.2-5-6.3V24l5-2z" fill="#f9b9b6" />
+                <path d="M182 96l4 1.6v2.9c0 2.5-1.7 4.3-4 5.1-2.3-.8-4-2.6-4-5.1v-2.9l4-1.6z" fill="#f9b9b6" />
+                <circle cx="96" cy="92" r="3" fill="#fbd3d1" />
+                <circle cx="176" cy="20" r="3" fill="#fbd3d1" />
               </svg>
               <div className="pv-protect__body">
                 <b>Repayment protection</b>
-                <p>If a staff member leaves or misses payment, Digiit recovers the balance from the employee.</p>
-                <a>View cover →</a>
+                <p>
+                  If a staff member leaves or misses payment, Digiit recovers the balance from the employee.{' '}
+                  <a>View cover →</a>
+                </p>
               </div>
             </div>
           </div>

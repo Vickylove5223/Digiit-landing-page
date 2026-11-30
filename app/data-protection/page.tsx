@@ -2,134 +2,137 @@ import { pageMeta } from '@/lib/seo'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 export const metadata = pageMeta({
-  title: 'Data Protection Policy: NDPA & NDPR Security Standards',
+  title: 'Data Protection Policy',
   description:
-    'Discover how Digiit by FundiT Finance Limited safeguards employee and corporate data under the Nigeria Data Protection Act 2023, utilizing bank-grade encryption and airtight confidentiality.',
+    'How FundiT Finance Limited protects personal data processed through Digiit, in line with the Nigeria Data Protection Act 2023.',
   path: '/data-protection',
   ogTitle: 'Data Protection Policy | Digiit by FundiT',
   ogDescription:
-    'Our technical safeguards, NDPR compliance, and workplace privacy architecture.',
+    'The principles, safeguards and procedures we apply to personal data processed through Digiit.',
 })
+
+const linkStyle = { color: 'var(--indigo)', fontWeight: 600 }
 
 export default function DataProtectionPage() {
   return (
     <>
       <Header />
       <main id="top" className="legal-page-main">
-        {/* Header Banner */}
         <section className="legal-header">
           <div className="wrap">
             <div className="legal-header-inner">
               <h1 className="legal-title">Data Protection Policy</h1>
               <p className="legal-lead">
-                Digiit is engineered on a foundation of bank-grade security and total respect for personal privacy.
-                This document sets out the comprehensive technical, organizational, and legal safeguards implemented by FundiT Finance Limited.
+                This Policy sets out the principles, safeguards and procedures FundiT Finance Limited applies to personal data
+                processed through Digiit.
               </p>
+              <p className="legal-updated">Last updated: 30 November 2026</p>
             </div>
           </div>
         </section>
 
-        {/* Content Layout */}
         <section className="legal-body">
           <div className="wrap legal-layout">
-
             <article className="legal-content">
-              <h2>1. Commitment &amp; Regulatory Framework</h2>
+              <h2>1. Scope and Legal Framework</h2>
               <p>
-                <strong>FundiT Finance Limited</strong> (&ldquo;FundiT&rdquo;, operating the Digiit platform) recognizes that personal data (especially financial and employment details) is highly sensitive. We are fully committed to upholding the highest standards of data governance codified under the <strong>Nigeria Data Protection Act (NDPA) 2023</strong> and the <strong>Nigeria Data Protection Regulation (NDPR)</strong>.
+                <strong>FundiT Finance Limited</strong> (&ldquo;FundiT&rdquo;), the operator of Digiit, processes personal data in
+                accordance with the <strong>Nigeria Data Protection Act 2023</strong> (NDPA) and regulations and guidance issued by
+                the Nigeria Data Protection Commission (NDPC).
               </p>
               <p>
-                Our data protection ethos guarantees that every Nigerian worker accessing salary-backed credit can do so with absolute peace of mind, knowing their sensitive details will never be exposed, shared without legal authority, or utilized for predatory debt collection.
+                This Policy applies to all personal data processed in connection with Digiit, including data relating to
+                employees, partner organisations and website visitors. It should be read together with our{' '}
+                <a href="/privacy" style={linkStyle}>Privacy Policy</a>.
               </p>
 
-              <div className="legal-callout">
-                <div className="legal-callout-title">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg>
-                  The Digiit Workplace Confidentiality Guarantee
-                </div>
-                <p>
-                  <strong>Your manager, colleagues, and HR team cannot see your loan balances or reasons for borrowing.</strong> When you take a salary loan through Digiit, your employer receives only aggregated monthly deduction schedules required for payroll accounting. We strictly decouple your personal financial reasons from your professional workplace standing.
-                </p>
-              </div>
-
-              <h2>2. Core Principles of Data Protection</h2>
+              <h2>2. Data Protection Principles</h2>
               <p>
-                Every algorithm, database schema, and operational workflow on Digiit adheres to the seven foundational data protection principles:
+                We apply the following principles to all processing of personal data:
               </p>
               <ul>
-                <li><strong>Lawfulness, Fairness &amp; Transparency:</strong> Data is collected only with clear statutory or contractual justification and processed openly without deception.</li>
-                <li><strong>Purpose Limitation:</strong> Collected solely to verify eligibility, disburse funds, and reconcile payroll repayments. Never reused for unrelated secondary objectives.</li>
-                <li><strong>Data Minimization:</strong> We collect only what is strictly required to underwrite and disburse the loan. We do not demand invasive phone permissions or personal contact access.</li>
-                <li><strong>Accuracy:</strong> Reasonable steps are taken to ensure employee records and repayment balances are accurate and kept up to date in real time.</li>
-                <li><strong>Storage Limitation:</strong> Information is preserved only for the duration necessary to satisfy the loan contract and statutory Nigerian anti-money laundering requirements.</li>
-                <li><strong>Integrity &amp; Confidentiality:</strong> Data is safeguarded with robust cryptography, access tiers, and perimeter defenses.</li>
-                <li><strong>Accountability:</strong> FundiT maintains verifiable audit trails and undergoes annual compliance verification overseen by licensed Data Protection Compliance Organizations (DPCOs).</li>
+                <li><strong>Lawfulness, fairness and transparency:</strong> data is processed on a lawful basis and in a way that is clear to the people it relates to.</li>
+                <li><strong>Purpose limitation:</strong> data is collected for specified purposes and not used in ways that are incompatible with them.</li>
+                <li><strong>Data minimisation:</strong> we collect only the data that is adequate and necessary for those purposes.</li>
+                <li><strong>Accuracy:</strong> we take reasonable steps to keep data accurate and up to date.</li>
+                <li><strong>Storage limitation:</strong> data is kept only as long as necessary, including to meet legal record-keeping obligations.</li>
+                <li><strong>Integrity and confidentiality:</strong> data is protected by appropriate security measures.</li>
+                <li><strong>Accountability:</strong> we maintain records and controls that demonstrate compliance.</li>
               </ul>
 
-              <h2>3. Technical &amp; Operational Security Architecture</h2>
+              <h2>3. Information Shared with Employers</h2>
               <p>
-                Our infrastructure employs enterprise defense-in-depth principles:
+                Partner organisations receive the information needed to administer payroll deductions, such as the deduction amount
+                and repayment schedule for each participating employee. We do not share the purpose of an employee&apos;s loan with
+                their employer.
               </p>
 
-              <h3>A. Cryptographic Safeguards</h3>
-              <ul>
-                <li><strong>Encryption at Rest:</strong> All database volumes, backups, and user record vaults are encrypted using <strong>AES-256</strong> (Advanced Encryption Standard).</li>
-                <li><strong>Encryption in Transit:</strong> All web traffic, API calls, and administrative sessions are enforced via <strong>TLS 1.3 / HTTPS</strong> with HSTS (HTTP Strict Transport Security) enabled.</li>
-                <li><strong>BVN &amp; Tokenization:</strong> Sensitive identifiers such as Bank Verification Numbers (BVN) are cryptographically hashed and tokenized immediately upon verification. Raw BVNs are never stored in plaintext.</li>
-              </ul>
-
-              <h3>B. Access Control &amp; Network Defense</h3>
-              <ul>
-                <li><strong>Role-Based Access Control (RBAC):</strong> Support staff have segmented, least-privilege permissions. No single employee can view unmasked financial records without authorization.</li>
-                <li><strong>Multi-Factor Authentication (MFA):</strong> Mandatory for all engineering, risk, and administrative access to internal systems.</li>
-                <li><strong>Continuous Audit Logging:</strong> Immutable system logs capture every data query, modification, and administrative action with precise timestamps and operator signatures.</li>
-              </ul>
-
-              <h2>4. Employer Data Processing Agreement (DPA)</h2>
+              <h2>4. Security Measures</h2>
               <p>
-                When a corporate partner integrates with Digiit, we execute a legally binding Data Processing Agreement establishing:
+                We maintain technical and organisational measures appropriate to the sensitivity of the data we process, including:
+              </p>
+              <ul>
+                <li>encryption of data in transit and at rest;</li>
+                <li>role-based access controls, so staff can access only the data they need for their work;</li>
+                <li>strong authentication for access to internal systems;</li>
+                <li>logging and monitoring of access to systems holding personal data;</li>
+                <li>protection of sensitive identifiers such as BVN; and</li>
+                <li>periodic review and testing of our security arrangements.</li>
+              </ul>
+
+              <h2>5. Partner Organisations</h2>
+              <p>
+                Before onboarding a partner organisation, we put in place a written agreement that sets out each party&apos;s
+                responsibilities for personal data, including:
               </p>
               <ol>
-                <li>FundiT acts as a responsible processor/co-controller under NDPA guidelines for employee loan operations.</li>
-                <li>The employer provides only verified roster data necessary to validate active employment and salary brackets.</li>
-                <li>Digiit will never contact an employee&apos;s personal social circles or disclose their borrowing status outside the payroll reconciliation mandate.</li>
-                <li>Both parties maintain strict confidentiality regarding corporate salary schedules and employee personal information.</li>
+                <li>the roles of FundiT and the partner organisation under the NDPA;</li>
+                <li>the employee information the partner organisation provides to confirm employment and process deductions;</li>
+                <li>the purposes for which that information may be used; and</li>
+                <li>confidentiality and security obligations for both parties.</li>
               </ol>
 
-              <h2>5. Data Breach &amp; Incident Management Protocol</h2>
+              <h2>6. Service Providers</h2>
               <p>
-                While our systems are engineered to prevent intrusion, we maintain an active, tested incident response protocol:
+                Where we use third parties to process personal data on our behalf (for example, hosting or identity verification
+                providers), we engage them under written agreements that require them to process the data only on our instructions
+                and to protect it appropriately.
               </p>
-              <ul>
-                <li><strong>Immediate Containment:</strong> Rapid automated network isolation and forensics protocol initiated upon any anomalous telemetry.</li>
-                <li><strong>Regulatory Notification:</strong> In compliance with the NDPA, the <strong>Nigeria Data Protection Commission (NDPC)</strong> will be formally notified within <strong>72 hours</strong> of confirmation of any breach likely to result in risk to data subjects.</li>
-                <li><strong>User Notification:</strong> Impacted data subjects and partner organizations will be alerted without undue delay, accompanied by actionable recommendations and mitigation support.</li>
-              </ul>
 
-              <h2>6. Data Subject Rights &amp; Access Requests (DSAR)</h2>
+              <h2>7. Personal Data Breaches</h2>
               <p>
-                You hold the legal right to access, rectify, or request deletion of your personal records. To submit a formal Data Subject Access Request:
+                We maintain a procedure for identifying, containing and investigating personal data breaches. Where a breach is
+                likely to result in a risk to the rights and freedoms of individuals, we will notify the NDPC within{' '}
+                <strong>72 hours</strong> of becoming aware of it, as required by the NDPA, and inform affected individuals without
+                undue delay where required.
+              </p>
+
+              <h2>8. Data Subject Requests</h2>
+              <p>
+                Individuals may request access to, correction of or deletion of their personal data, and may exercise the other
+                rights described in our <a href="/privacy" style={linkStyle}>Privacy Policy</a>.
               </p>
               <div className="legal-callout">
                 <p>
-                  <strong>Email your formal request to:</strong> <a href="mailto:dpo@digiit.ng" style={{ color: 'var(--indigo)', fontWeight: 600 }}>dpo@digiit.ng</a><br />
-                  <strong>Required details:</strong> Full Name, Employer Name, Official Email, and specific nature of your request (Access, Rectification, or Erasure).<br />
-                  <strong>Statutory Response Window:</strong> We respond to all verified DSAR submissions within <strong>30 calendar days</strong> at zero cost to the data subject.
+                  <strong>How to make a request:</strong> email <a href="mailto:support@digiit.com.ng" style={linkStyle}>support@digiit.com.ng</a>{' '}
+                  with your full name, employer name, contact details and the nature of your request.<br />
+                  <strong>Response time:</strong> we respond within the period required by law. Requests are free of charge, except
+                  where the law permits a fee for requests that are manifestly unfounded or excessive.
                 </p>
               </div>
 
-              <h2>7. Regulatory Oversight &amp; Compliance Inquiries</h2>
+              <h2>9. Review of this Policy</h2>
               <p>
-                For further information on our data protection compliance or to review our compliance certification status, contact our legal counsel:
+                We review this Policy periodically and update it to reflect changes in law or in how we process personal data.
               </p>
+
+              <h2>10. Contact</h2>
               <p>
-                <strong>Legal &amp; Compliance Directorate</strong><br />
+                <strong>Data Protection Officer</strong><br />
                 FundiT Finance Limited<br />
-                6, Babatunde Jose Street, Off Ademola Adetokunbo, Victoria Island, Lagos, Nigeria.<br />
-                <strong>Email:</strong> <a href="mailto:compliance@digiit.ng" style={{ color: 'var(--indigo)', fontWeight: 600 }}>compliance@digiit.ng</a><br />
-                <strong>Phone:</strong> 07086429380
+                6, Babatunde Jose Street, Off Ademola Adetokunbo, Victoria Island, Lagos, Nigeria<br />
+                <strong>Email:</strong> <a href="mailto:support@digiit.com.ng" style={linkStyle}>support@digiit.com.ng</a><br />
+                <strong>Telephone:</strong> <a href="tel:+2347086429380" style={linkStyle}>0708 642 9380</a>
               </p>
             </article>
           </div>

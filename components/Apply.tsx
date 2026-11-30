@@ -34,7 +34,7 @@ export default function Apply() {
       `Number of staff: ${staff}`,
     ].join('\n')
     const url =
-      'mailto:wole@digiit.ng?subject=' +
+      'mailto:support@digiit.com.ng?subject=' +
       encodeURIComponent('Apply now: ' + company) +
       '&body=' +
       encodeURIComponent(body)
@@ -59,7 +59,7 @@ export default function Apply() {
           <h2>Partner your organization with Digiit</h2>
           <p className="sub">Join 40+ corporates giving their teams financial freedom without lifting a finger.</p>
           <div className="contact">
-            <a href="mailto:wole@digiit.ng">wole@digiit.ng</a>
+            <a href="mailto:support@digiit.com.ng">support@digiit.com.ng</a>
             <a href="tel:+2348012345678">+234 801 234 5678</a>
             <span>Lagos, Nigeria</span>
           </div>

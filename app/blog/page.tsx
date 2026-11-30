@@ -4,9 +4,9 @@ import Footer from '@/components/Footer'
 import BlogListing from '@/components/BlogListing'
 
 export const metadata = pageMeta({
-  title: 'Blog & Workplace Insights: Employee Financial Health & HR Trends',
+  title: 'Blog: Workplace Financial Wellness Insights',
   description:
-    'Expert articles, guides, and thought leadership from Digiit. Discover strategies for reducing staff turnover, promoting financial wellness, and navigating NDPR compliance.',
+    'Articles and guides from Digiit on reducing staff turnover, employee financial wellness and NDPR compliance for Nigerian employers.',
   path: '/blog',
   ogTitle: 'Blog & Insights | Digiit',
   ogDescription:

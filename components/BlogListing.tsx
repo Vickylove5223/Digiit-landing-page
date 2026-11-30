@@ -2,6 +2,7 @@
 import { withBase } from '@/lib/paths'
 import { useState } from 'react'
 import { BLOG_POSTS } from '@/lib/blog'
+import PostAuthor from '@/components/PostAuthor'
 
 const POSTS_PER_PAGE = 15
 
@@ -38,6 +39,7 @@ export default function BlogListing() {
           <div className="blog-featured-body">
             <h2 className="blog-featured-title">{featuredPost.title}</h2>
             <p className="blog-featured-excerpt">{featuredPost.excerpt}</p>
+            <PostAuthor author={featuredPost.author} />
           </div>
         </a>
       )}
@@ -58,6 +60,7 @@ export default function BlogListing() {
                 <span>{post.category}</span>
               </div>
               <h3 className="blog-card-title">{post.title}</h3>
+              <PostAuthor author={post.author} />
             </div>
           </a>
         ))}

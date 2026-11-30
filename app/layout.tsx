@@ -4,6 +4,7 @@ import localFont from 'next/font/local'
 import './globals.css'
 import WhatsAppWidget from '@/components/WhatsAppWidget'
 import JsonLd from '@/components/JsonLd'
+import Motion from '@/components/Motion'
 import { SITE_URL, SITE_NAME, TWITTER_HANDLE } from '@/lib/seo'
 import { IS_STATIC_PREVIEW } from '@/lib/paths'
 
@@ -94,14 +95,23 @@ const organizationLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/digiit-logo.svg`,
       description: DEFAULT_DESCRIPTION,
-      email: 'support@digiit.ng',
+      email: 'support@digiit.com.ng',
       telephone: '+2347086429380',
       areaServed: { '@type': 'Country', name: 'Nigeria' },
       address: {
         '@type': 'PostalAddress',
         streetAddress: '6, Babatunde Jose Street, Off Ademola Adetokunbo',
-        addressLocality: 'Victoria Island, Lagos',
+        addressLocality: 'Victoria Island',
+        addressRegion: 'Lagos',
         addressCountry: 'NG',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        telephone: '+2347086429380',
+        email: 'support@digiit.com.ng',
+        areaServed: 'NG',
+        availableLanguage: ['English'],
       },
       sameAs: [
         'https://instagram.com/digiitng',
@@ -128,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={organizationLd} />
         {children}
         <WhatsAppWidget />
+        <Motion />
       </body>
     </html>
   )

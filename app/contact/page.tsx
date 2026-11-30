@@ -1,3 +1,4 @@
+import { withBase } from '@/lib/paths'
 import { pageMeta } from '@/lib/seo'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -6,139 +7,111 @@ import ContactForm from '@/components/ContactForm'
 export const metadata = pageMeta({
   title: 'Contact Us: Partner with Digiit or Get Support',
   description:
-    'Get in touch with Digiit by FundiT Finance Limited. Speak to our corporate partnerships team, book a 15-minute live demo, or get employee support in Victoria Island, Lagos.',
+    'Contact Digiit by FundiT Finance. Talk to our partnerships team, book a 15-minute demo, or get employee support from our Victoria Island, Lagos office.',
   path: '/contact',
   ogTitle: 'Contact Us | Digiit by FundiT',
   ogDescription:
     'We are here to help your team thrive. Reach out to our Victoria Island, Lagos office.',
 })
 
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=FUNDiT+Finance+Company+Limited%2C+6+Babatunde+Jose+Street%2C+Victoria+Island%2C+Lagos'
+
+const Arrow = () => (
+  <svg className="ct-channel-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 17L17 7M8 7h9v9" />
+  </svg>
+)
+
 export default function ContactPage() {
   return (
     <>
       <Header />
-      <main id="top" className="contact-harmony-page">
-        {/* ================================================================
-            1. HERO BANNER (Centered, Soft Sky Tinted)
-            ================================================================ */}
-        <section className="contact-harmony-hero">
+      <main id="top" className="contact-harmony-page ct-page">
+        <section className="contact-harmony-hero ct-hero">
           <div className="wrap">
-            <h1 className="contact-harmony-title">
-              Contact Us
-            </h1>
+            <h1 className="contact-harmony-title">Let&rsquo;s talk about your team</h1>
             <p className="contact-harmony-sub">
-              Our team is available Monday through Friday to answer your questions.
+              Book a demo, partner with us, or get help with your loan. We respond within 24 hours.
             </p>
           </div>
         </section>
 
-        {/* ================================================================
-            2. 2-COLUMN MAIN CONTENT (Left: Info, Right: Message Form)
-            ================================================================ */}
-        <section className="contact-harmony-body" style={{ backgroundColor: '#ffffff' }}>
+        <section className="ct-body">
           <div className="wrap">
-            <div className="contact-harmony-grid">
-              {/* Left Column: Stacked Contact Details */}
-              <div className="contact-harmony-info-col">
-                {/* 1. Our Location */}
-                <div className="contact-info-block">
-                  <div className="contact-info-icon contact-icon-location">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                  </div>
-                  <div className="contact-info-text">
-                    <h3>Our Location</h3>
-                    <p>
-                      6, Babatunde Jose Street, Off Ademola Adetokunbo, Victoria Island, Lagos, Nigeria
-                    </p>
-                  </div>
-                </div>
+            <div className="ct-shell">
+              {/* Direct channels */}
+              <aside className="ct-direct" aria-labelledby="ct-direct-title">
+                <h2 id="ct-direct-title">Reach us directly</h2>
+                <p>Monday to Friday, 8:00 am to 5:00 pm. Closed on weekends.</p>
 
-                {/* 2. Phone Number */}
-                <div className="contact-info-block">
-                  <div className="contact-info-icon contact-icon-phone">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                  </div>
-                  <div className="contact-info-text">
-                    <h3>Phone Number</h3>
-                    <p>
-                      <a href="tel:07086429380">07086429380</a>
-                    </p>
-                  </div>
-                </div>
+                <ul className="ct-channels">
+                  <li>
+                    <a className="ct-channel" href="https://wa.me/2347086429380?text=Hello%20Digiit%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">
+                      <span className="ct-channel-ico ct-ico-wa">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" stroke="#27398a" strokeWidth="1.8" strokeLinejoin="round" /><path d="M9 8.6c.2-.4.5-.5.8-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c.5 1 1.4 1.9 2.4 2.4l.5-.4c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.8-.5.3-1.2.4-1.9.2a7.6 7.6 0 0 1-4.6-4.6c-.2-.7-.1-1.4.2-1.9z" fill="#ef3932" /></svg>
+                      </span>
+                      <span className="ct-channel-text"><small>WhatsApp</small><strong>Chat with us</strong></span>
+                      <Arrow />
+                    </a>
+                  </li>
+                  <li>
+                    <a className="ct-channel" href="tel:+2347086429380">
+                      <span className="ct-channel-ico ct-ico-call">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16.4v2.7a1.8 1.8 0 0 1-2 1.8 17.8 17.8 0 0 1-7.8-2.8 17.5 17.5 0 0 1-5.4-5.4A17.8 17.8 0 0 1 3 4.9 1.8 1.8 0 0 1 4.8 3h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9L8.3 10a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.5 1.8z" stroke="#27398a" strokeWidth="1.8" strokeLinejoin="round" /><path d="M14.5 3.5a6.5 6.5 0 0 1 6 6M14.5 7a3 3 0 0 1 2.5 2.5" stroke="#ef3932" strokeWidth="1.8" strokeLinecap="round" /></svg>
+                      </span>
+                      <span className="ct-channel-text"><small>Call</small><strong>0708 642 9380</strong></span>
+                      <Arrow />
+                    </a>
+                  </li>
+                  <li>
+                    <a className="ct-channel" href="mailto:support@digiit.com.ng">
+                      <span className="ct-channel-ico ct-ico-mail">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#27398a" strokeWidth="1.8" /><path d="M3.5 7.5l8.5 6 8.5-6" stroke="#ef3932" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      </span>
+                      <span className="ct-channel-text"><small>Email</small><strong>support@digiit.com.ng</strong></span>
+                      <Arrow />
+                    </a>
+                  </li>
+                  <li>
+                    <a className="ct-channel" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                      <span className="ct-channel-ico ct-ico-visit">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 6.2-8 12-8 12s-8-5.8-8-12a8 8 0 0 1 16 0z" stroke="#27398a" strokeWidth="1.8" strokeLinejoin="round" /><circle cx="12" cy="10" r="3" fill="#ef3932" /></svg>
+                      </span>
+                      <span className="ct-channel-text"><small>Visit</small><strong>6, Babatunde Jose Street, Victoria Island</strong></span>
+                      <Arrow />
+                    </a>
+                  </li>
+                </ul>
 
-                {/* 3. Email Address */}
-                <div className="contact-info-block">
-                  <div className="contact-info-icon contact-icon-email">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                  </div>
-                  <div className="contact-info-text">
-                    <h3>Email Address</h3>
-                    <p>
-                      <a href="mailto:support@digiit.ng">support@digiit.ng</a>
-                    </p>
-                  </div>
-                </div>
+                <figure className="ct-photo">
+                  <img src={withBase('/images/faq-support.webp')} alt="A member of the Digiit support team" width={574} height={856} loading="lazy" decoding="async" />
+                </figure>
+              </aside>
 
-                {/* 4. Office Hours */}
-                <div className="contact-info-block">
-                  <div className="contact-info-icon contact-icon-hours">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                  </div>
-                  <div className="contact-info-text">
-                    <h3>Office Hours</h3>
-                    <p>
-                      Mon &ndash; Fri: 08:00 AM &ndash; 05:00 PM<br />
-                      Sat &ndash; Sun: Closed
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: "Send Us a Message" Card Form */}
-              <div className="contact-harmony-form-col">
+              {/* Message form */}
+              <div className="ct-form-wrap" id="message">
                 <ContactForm />
               </div>
             </div>
           </div>
         </section>
 
-        {/* ================================================================
-            3. MAP SECTION (Centered Title & Embedded Interactive Map)
-            ================================================================ */}
-        <section className="contact-harmony-map-section" style={{ backgroundColor: '#ffffff' }}>
+        <section className="ct-map-section">
           <div className="wrap">
-            <div className="contact-map-header">
-              <h2>Find Us in Victoria Island, Lagos</h2>
-              <p>Serving employers and employees across Lagos, Abuja, Port Harcourt, and nationwide.</p>
-            </div>
-
-            <div className="contact-map-card">
+            <div className="ct-map">
               <iframe
-                title="Map showing FUNDiT Finance Company Limited, Victoria Island, Lagos"
+                title="Map showing FundiT Finance Limited, Victoria Island, Lagos"
                 src="https://maps.google.com/maps?q=FUNDiT+Finance+Company+Limited,+6+Babatunde+Jose+Street,+Victoria+Island,+Lagos,+Nigeria&t=&z=16&ie=UTF8&output=embed"
                 width="100%"
-                height="440"
+                height="460"
                 style={{ border: 0 }}
-                allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="contact-map-iframe"
               />
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </>

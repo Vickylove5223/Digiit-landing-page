@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 import ApplicationForm from '@/components/ApplicationForm'
 
 export const metadata = pageMeta({
-  title: 'Apply Now: Workplace Loans for Employees & Employer Partnership',
+  title: 'Apply for a Salary-Backed Loan or Partner With Us',
   description:
     'Apply for a salary-backed loan or register your organization as a corporate partner with Digiit. Fast, confidential, and 100% compliant.',
   path: '/apply',
@@ -34,7 +34,7 @@ export default function ApplyPage() {
         </section>
 
         {/* Dual Mode Form Section */}
-        <section style={{ padding: '0 0 clamp(4rem, 6vw, 6rem)', backgroundColor: '#ffffff' }}>
+        <section className="ap-body">
           <div className="wrap">
             <ApplicationForm />
           </div>

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 const MAX_BODY_BYTES = 10_000
-const RATE_LIMIT = 5 // submissions
+const RATE_LIMIT = 10 // submissions (offices often share one IP address)
 const RATE_WINDOW_MS = 10 * 60 * 1000 // per 10 minutes per IP
 
 const hits = new Map<string, number[]>()
@@ -24,9 +24,47 @@ function isRateLimited(key: string): boolean {
   return recent.length > RATE_LIMIT
 }
 
+/**
+ * Client IP for rate limiting. Prefer headers that the hosting platform sets and
+ * overwrites (a caller cannot forge them). The left-most X-Forwarded-For entry is
+ * client-supplied and trivially spoofed, so only the right-most entry (added by the
+ * nearest proxy) is used as a last resort.
+ */
 function clientIp(request: Request): string {
-  const fwd = request.headers.get('x-forwarded-for')
-  return (fwd?.split(',')[0] || request.headers.get('x-real-ip') || 'unknown').trim()
+  const h = request.headers
+  const trusted = h.get('x-vercel-forwarded-for') || h.get('cf-connecting-ip') || h.get('x-real-ip')
+  if (trusted) return trusted.split(',')[0].trim()
+  const fwd = h.get('x-forwarded-for')
+  if (fwd) {
+    const parts = fwd.split(',').map((p) => p.trim()).filter(Boolean)
+    if (parts.length) return parts[parts.length - 1]
+  }
+  return 'unknown'
+}
+
+/** Read the body as text, aborting once it exceeds maxBytes (never buffers more). */
+async function readCapped(request: Request, maxBytes: number): Promise<string | null> {
+  if (!request.body) return ''
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    total += value.byteLength
+    if (total > maxBytes) {
+      await reader.cancel()
+      return null
+    }
+    chunks.push(value)
+  }
+  const buf = new Uint8Array(total)
+  let offset = 0
+  for (const c of chunks) {
+    buf.set(c, offset)
+    offset += c.byteLength
+  }
+  return new TextDecoder().decode(buf)
 }
 
 function fail(error: string, status: number) {
@@ -43,7 +81,13 @@ export async function guardFormRequest(
 ): Promise<{ body: Record<string, unknown> } | { response: NextResponse }> {
   const origin = request.headers.get('origin')
   const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
-  if (!origin || !host || new URL(origin).host !== host) {
+  let originHost: string | null = null
+  try {
+    originHost = origin ? new URL(origin).host : null // "null" or junk origins throw
+  } catch {
+    originHost = null
+  }
+  if (!originHost || !host || originHost !== host) {
     return { response: fail('Forbidden.', 403) }
   }
 
@@ -55,8 +99,14 @@ export async function guardFormRequest(
     return { response: fail('Too many submissions. Please wait a few minutes and try again.', 429) }
   }
 
-  const raw = await request.text()
-  if (raw.length > MAX_BODY_BYTES) {
+  // Reject oversized bodies up front, then enforce the cap while reading
+  // (Content-Length can be absent or wrong, so the stream check is the real guard).
+  const declared = Number(request.headers.get('content-length') ?? '0')
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
+    return { response: fail('Submission is too large.', 413) }
+  }
+  const raw = await readCapped(request, MAX_BODY_BYTES)
+  if (raw === null) {
     return { response: fail('Submission is too large.', 413) }
   }
 
@@ -83,6 +133,18 @@ export function cleanText(value: unknown, maxLength: number): string {
   if (typeof value !== 'string') return ''
   return value
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLength)
+}
+
+/**
+ * Single-line field (names, email, phone, company): like cleanText but also
+ * collapses CR/LF/tabs, so values can never inject extra email headers or log lines.
+ */
+export function cleanLine(value: unknown, maxLength: number): string {
+  return cleanText(value, maxLength * 2)
+    .replace(/[\r\n\t\u2028\u2029]+/g, ' ')
+    .replace(/ {2,}/g, ' ')
     .trim()
     .slice(0, maxLength)
 }

@@ -53,6 +53,7 @@ export default function Footer() {
               <li><a href={withBase('/blog')}>Our Blog</a></li>
               <li><a href={withBase('/apply')}>Apply Now</a></li>
               <li><a href={withBase('/contact')}>Contact Us</a></li>
+              <li><a href={withBase('/brand')}>Brand Kit</a></li>
             </ul>
           </div>
 
@@ -91,7 +92,7 @@ export default function Footer() {
                     WhatsApp
                   </a>
                 </p>
-                <p><a href="mailto:support@digiit.ng">support@digiit.ng</a></p>
+                <p><a href="mailto:support@digiit.com.ng">support@digiit.com.ng</a></p>
               </div>
             </div>
           </div>

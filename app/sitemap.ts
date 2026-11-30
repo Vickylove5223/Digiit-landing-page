@@ -13,6 +13,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: 'weekly' 
   { path: '/about', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/blog', priority: 0.85, changeFrequency: 'weekly' },
+  { path: '/brand', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/privacy', priority: 0.4, changeFrequency: 'yearly' },
   { path: '/cookies', priority: 0.4, changeFrequency: 'yearly' },
   { path: '/data-protection', priority: 0.4, changeFrequency: 'yearly' },

@@ -1,15 +1,34 @@
 'use client'
 import { IS_STATIC_PREVIEW, STATIC_PREVIEW_FORM_MESSAGE } from '@/lib/paths'
 
-import { useState, useMemo, type FormEvent } from 'react'
+import { useState, useMemo, useEffect, useRef, type FormEvent } from 'react'
 import { getWhatsAppUrl, WHATSAPP_RAW_PHONE } from '@/lib/whatsapp'
 import SuccessModal, { type SuccessModalDetail } from '@/components/SuccessModal'
 
+const TOPICS = [
+  { id: 'demo', label: 'Book a demo' },
+  { id: 'partner', label: 'Partner with Digiit' },
+  { id: 'support', label: 'Loan support' },
+  { id: 'other', label: 'Something else' },
+] as const
+
 export default function ContactForm() {
+  const [topic, setTopic] = useState<string>('demo')
+
+  // Links such as "Book a demo" arrive with ?topic=demo, pre-selecting the topic.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('topic')
+    if (t && TOPICS.some(x => x.id === t)) setTopic(t)
+  }, [])
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const errorRef = useRef<HTMLDivElement>(null)
+  // Bring any error into view: it appears at the top of the form, away from the submit button.
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [error])
   const [submittedData, setSubmittedData] = useState<{
     firstName: string
     lastName?: string
@@ -52,6 +71,7 @@ export default function ContactForm() {
           phone,
           company,
           message,
+          topic: TOPICS.find(x => x.id === topic)?.label || '',
           website: (data.get('website') as string) || '',
         }),
       })
@@ -63,7 +83,7 @@ export default function ContactForm() {
       }
 
       setSubmittedData({ firstName, lastName, email, phone, company, message })
-      setSubmitted(true)
+      form.reset()
       setShowModal(true)
     } catch (err: any) {
       setError(err?.message || 'Something went wrong while sending your message. Please try again or reach out on WhatsApp.')
@@ -108,56 +128,10 @@ export default function ContactForm() {
 
   return (
     <div className="contact-form-card">
-      <h2 className="contact-form-title">Send Us a Message</h2>
+      <h2 className="contact-form-title">Send us a message</h2>
+      <p className="contact-form-intro">Tell us a little about what you need and the right person will get back to you.</p>
 
-      {submitted ? (
-        <div className="contact-success-box" role="alert">
-          <div className="contact-success-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </div>
-          <h3>Message Sent Successfully!</h3>
-          <p>
-            Thank you{submittedData?.firstName ? `, ${submittedData.firstName}` : ''}. Our team in Victoria Island, Lagos has received your message and will respond to <strong>{submittedData?.email}</strong> within 1 business day.
-          </p>
-
-          <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={() => setShowModal(true)}
-              className="btn btn-primary"
-              style={{ fontSize: '0.9rem', padding: '0.65rem 1.4rem' }}
-            >
-              View Confirmation Modal
-            </button>
-            <a
-              href={whatsappInquiryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-red"
-              style={{ fontSize: '0.9rem', padding: '0.65rem 1.4rem' }}
-            >
-              Chat on WhatsApp Now
-            </a>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="btn btn-ghost"
-              style={{ fontSize: '0.9rem', padding: '0.65rem 1.4rem' }}
-            >
-              Send another message
-            </button>
-            <a
-              href={`tel:${WHATSAPP_RAW_PHONE}`}
-              className="btn btn-ghost"
-              style={{ fontSize: '0.9rem', padding: '0.65rem 1.4rem' }}
-            >
-              Call {WHATSAPP_RAW_PHONE}
-            </a>
-          </div>
-        </div>
-      ) : (
+      {(
         <form className="contact-form" action="#" method="POST" onSubmit={handleSubmit}>
             {/* Honeypot: hidden from people, filled in by spam bots */}
             <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
@@ -165,7 +139,7 @@ export default function ContactForm() {
               <input id="ct-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
           {error && (
-            <div
+            <div ref={errorRef}
               style={{
                 background: '#fef2f2',
                 border: '1px solid #fecaca',
@@ -182,103 +156,57 @@ export default function ContactForm() {
             </div>
           )}
 
-          {/* Row 1: First Name & Last Name */}
+          {/* Row 1: name */}
           <div className="contact-form-row">
             <div className="contact-field">
-              <label htmlFor="c-first-name">
-                First Name
-              </label>
-              <input
-                id="c-first-name"
-                name="firstName"
-                type="text"
-                required
-                autoComplete="given-name"
-                placeholder="e.g. Babatunde"
-                className="contact-input"
-                disabled={submitting}
-              />
+              <label htmlFor="c-first-name">First name</label>
+              <input id="c-first-name" name="firstName" type="text" required autoComplete="given-name" placeholder="Babatunde" className="contact-input" disabled={submitting} />
             </div>
-
             <div className="contact-field">
-              <label htmlFor="c-last-name">
-                Last Name
-              </label>
-              <input
-                id="c-last-name"
-                name="lastName"
-                type="text"
-                autoComplete="family-name"
-                placeholder="e.g. Adeyemi"
-                className="contact-input"
-                disabled={submitting}
-              />
+              <label htmlFor="c-last-name">Last name</label>
+              <input id="c-last-name" name="lastName" type="text" autoComplete="family-name" placeholder="Adeyemi" className="contact-input" disabled={submitting} />
             </div>
           </div>
 
-          {/* Row 2: Email Address */}
-          <div className="contact-field">
-            <label htmlFor="c-email">
-              Email Address
-            </label>
-            <input
-              id="c-email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="e.g. b.adeyemi@company.ng"
-              className="contact-input"
-              disabled={submitting}
-            />
+          {/* Row 2: how to reach you */}
+          <div className="contact-form-row">
+            <div className="contact-field">
+              <label htmlFor="c-email">Email</label>
+              <input id="c-email" name="email" type="email" required autoComplete="email" placeholder="name@company.ng" className="contact-input" disabled={submitting} />
+            </div>
+            <div className="contact-field">
+              <label htmlFor="c-phone">Phone</label>
+              <input id="c-phone" name="phone" type="tel" inputMode="tel" pattern="[\d\s+\-\(\)]{7,20}" title="Enter a valid phone number, for example 0803 123 4567" autoComplete="tel" placeholder="0803 123 4567" className="contact-input" disabled={submitting} />
+            </div>
           </div>
 
-          {/* Row 3: Phone Number */}
-          <div className="contact-field">
-            <label htmlFor="c-phone">
-              Phone Number
-            </label>
-            <input
-              id="c-phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              placeholder="e.g. 0803 123 4567"
-              className="contact-input"
-              disabled={submitting}
-            />
+          {/* Row 3: organisation and topic */}
+          <div className="contact-form-row">
+            <div className="contact-field">
+              <label htmlFor="c-company">Company</label>
+              <input id="c-company" name="company" type="text" autoComplete="organization" placeholder="Sterling Logistics Ltd" className="contact-input" disabled={submitting} />
+            </div>
+            <div className="contact-field">
+              <label htmlFor="c-topic">How can we help?</label>
+              <select
+                id="c-topic"
+                name="topic"
+                className="contact-input contact-select ct-select"
+                value={topic}
+                onChange={e => setTopic(e.target.value)}
+                disabled={submitting}
+              >
+                {TOPICS.map(t => (
+                  <option key={t.id} value={t.id}>{t.label}</option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          {/* Row 4: Company / Organization Name */}
+          {/* Row 4: message */}
           <div className="contact-field">
-            <label htmlFor="c-company">
-              Organization / Company Name
-            </label>
-            <input
-              id="c-company"
-              name="company"
-              type="text"
-              autoComplete="organization"
-              placeholder="e.g. Sterling Logistics Ltd"
-              className="contact-input"
-              disabled={submitting}
-            />
-          </div>
-
-          {/* Row 5: Message */}
-          <div className="contact-field">
-            <label htmlFor="c-message">
-              Message
-            </label>
-            <textarea
-              id="c-message"
-              name="message"
-              required
-              rows={4}
-              placeholder="How can our team help your organization or staff?"
-              className="contact-textarea"
-              disabled={submitting}
-            />
+            <label htmlFor="c-message">Message</label>
+            <textarea id="c-message" name="message" required rows={5} placeholder="Tell us how we can help your team" className="contact-textarea" disabled={submitting} />
           </div>
 
           {/* Submit Button */}
@@ -306,13 +234,16 @@ export default function ContactForm() {
                 <span>Sending Message...</span>
               </>
             ) : (
-              <span>Send Message</span>
+              <>
+                <span>Send message</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </>
             )}
           </button>
 
           {/* Privacy Footnote */}
           <p className="contact-form-privacy-note">
-            We typically respond within 1 business day. Your privacy is protected.
+            We respond within 24 hours.
           </p>
         </form>
       )}
@@ -321,21 +252,12 @@ export default function ContactForm() {
       <SuccessModal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
-        title="Message Sent Successfully!"
+        title="Message sent"
         badgeText="Inquiry Received & Logged"
-        subtitle={
-          <span>
-            Thank you{submittedData?.firstName ? `, ${submittedData.firstName}` : ''}. We have received your message and our team will get back to you shortly.
-          </span>
-        }
+        subtitle="Thank you for getting in touch. The right person on our team will reply within 24 hours."
         details={modalDetails}
-        notice={
-          <span>
-            Our support and partnership desk in Victoria Island, Lagos will respond to <strong>{submittedData?.email}</strong> within 1 business day.
-          </span>
-        }
         whatsappUrl={whatsappInquiryUrl}
-        whatsappText="Chat with Support on WhatsApp"
+        whatsappText="Chat on WhatsApp"
         phoneHref={`tel:${WHATSAPP_RAW_PHONE}`}
         phoneText={`Call Desk: ${WHATSAPP_RAW_PHONE}`}
         secondaryText="Done"

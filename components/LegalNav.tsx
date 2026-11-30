@@ -76,8 +76,7 @@ export default function LegalNav({ active }: LegalNavProps) {
         <p><strong>Compliance &amp; Inquiries:</strong></p>
         <p style={{ marginTop: '0.2rem' }}>FundiT Finance Limited</p>
         <p style={{ marginTop: '0.1rem', fontSize: '0.75rem', color: '#6b7280' }}>Victoria Island, Lagos</p>
-        <a href="mailto:compliance@digiit.ng">compliance@digiit.ng</a>
-        <a href="mailto:dpo@digiit.ng">dpo@digiit.ng</a>
+        <a href="mailto:support@digiit.com.ng">support@digiit.com.ng</a>
       </div>
     </aside>
   )

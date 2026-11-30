@@ -1,11 +1,14 @@
 'use client'
 import { IS_STATIC_PREVIEW, STATIC_PREVIEW_FORM_MESSAGE } from '@/lib/paths'
-import { useState, useMemo, useEffect, type FormEvent } from 'react'
+import { useState, useMemo, useEffect, useRef, type FormEvent } from 'react'
 import SuccessModal, { type SuccessModalDetail } from '@/components/SuccessModal'
 
 type AppMode = 'employer' | 'employee'
 
-const MONTHLY_RATE = 0.035 // 3.5% per month
+const MONTHLY_RATE = 0.05 // 5% per month
+const LOAN_MIN = 100_000
+const LOAN_MAX = 50_000_000
+const TENORS = [3, 6, 9, 12, 18] // months
 
 export default function ApplicationForm() {
   const [mode, setMode] = useState<AppMode>('employer')
@@ -13,6 +16,11 @@ export default function ApplicationForm() {
   const [submitted, setSubmitted] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const errorRef = useRef<HTMLDivElement>(null)
+  // Bring any error into view: it appears at the top of the form, away from the submit button.
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [error])
   const [initialValues, setInitialValues] = useState<{
     company?: string
     name?: string
@@ -151,7 +159,9 @@ export default function ApplicationForm() {
         monthlyDeduction: payload.monthlyDeduction,
         totalRepayment: payload.totalRepayment,
       })
-      setSubmitted(true)
+      form.reset()
+      setLoanAmount(350000)
+      setTenor(6)
       setShowModal(true)
     } catch (err: any) {
       setError(err?.message || 'Something went wrong while submitting. Please check your network and try again.')
@@ -208,53 +218,7 @@ export default function ApplicationForm() {
     <div className="apply-main-layout">
       {/* Form Box */}
       <div className="apply-form-box">
-        {submitted ? (
-          <div className="contact-success-box" role="alert">
-            <div className="contact-success-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-            <h3>Application Received Successfully!</h3>
-            <p>
-              Thank you{submittedData?.name ? `, ${submittedData.name}` : ''}. We have received your {submittedData?.mode === 'employer' ? 'corporate partnership registration' : 'salary loan application'}. Our operations team in Victoria Island, Lagos will review your submission and contact you at <strong>{submittedData?.email}</strong> within 24 business hours.
-            </p>
-            <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                onClick={() => setShowModal(true)}
-                className="btn btn-primary"
-                style={{ fontSize: '0.9rem', padding: '0.65rem 1.3rem' }}
-              >
-                View Confirmation Modal
-              </button>
-              <a
-                href={whatsappInquiryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn"
-                style={{ fontSize: '0.9rem', padding: '0.65rem 1.3rem', background: '#25D366', color: '#fff', borderColor: '#25D366' }}
-              >
-                Chat with Onboarding on WhatsApp
-              </a>
-              <a
-                href="tel:07086429380"
-                className="btn btn-ghost"
-                style={{ fontSize: '0.9rem', padding: '0.65rem 1.3rem' }}
-              >
-                Call desk: 07086429380
-              </a>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="btn btn-ghost"
-                style={{ fontSize: '0.9rem', padding: '0.65rem 1.3rem' }}
-              >
-                Submit another application
-              </button>
-            </div>
-          </div>
-        ) : (
+        {(
           <form className="contact-form" action="#" method="POST" onSubmit={handleSubmit}>
             {/* Honeypot: hidden from people, filled in by spam bots */}
             <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
@@ -300,7 +264,7 @@ export default function ApplicationForm() {
             </p>
 
             {error && (
-              <div
+              <div ref={errorRef}
                 role="alert"
                 style={{
                   marginBottom: '1.5rem',
@@ -326,24 +290,26 @@ export default function ApplicationForm() {
 
                 <input
                   type="range"
-                  min="30000"
-                  max="10000000"
-                  step="10000"
+                  min={LOAN_MIN}
+                  max={LOAN_MAX}
+                  step={50_000}
                   value={loanAmount}
                   onChange={(e) => setLoanAmount(Number(e.target.value))}
                   className="apply-calc-slider"
-                  aria-label="Loan amount slider"
+                  aria-label="Loan amount"
+                  aria-valuetext={formatNaira(loanAmount)}
+                  style={{ '--pct': `${((loanAmount - LOAN_MIN) / (LOAN_MAX - LOAN_MIN)) * 100}%` } as React.CSSProperties}
                 />
 
                 <div className="apply-calc-range">
-                  <span>₦30,000</span>
-                  <span>₦5,000,000</span>
-                  <span>₦10,000,000</span>
+                  <span>₦100,000</span>
+                  <span>₦25,000,000</span>
+                  <span>₦50,000,000</span>
                 </div>
 
                 <span className="apply-tenor-label">Repayment Tenor</span>
                 <div className="apply-tenor-chips">
-                  {[3, 6, 9, 12].map((m) => (
+                  {TENORS.map((m) => (
                     <button
                       key={m}
                       type="button"
@@ -362,7 +328,7 @@ export default function ApplicationForm() {
                   </div>
                   <div className="apply-calc-summary-item">
                     <span>Interest Rate</span>
-                    <strong>3.5% / month</strong>
+                    <strong>5% / month</strong>
                   </div>
                   <div className="apply-calc-summary-item">
                     <span>Collateral</span>
@@ -433,7 +399,7 @@ export default function ApplicationForm() {
                     <input
                       id="emp-phone"
                       name="phone"
-                      type="tel"
+                      type="tel" inputMode="tel" pattern="[\d\s+\-\(\)]{7,20}" title="Enter a valid phone number, for example 0803 123 4567"
                       required
                       defaultValue={initialValues.phone || ''}
                       autoComplete="tel"
@@ -542,7 +508,7 @@ export default function ApplicationForm() {
                     <input
                       id="usr-phone"
                       name="phone"
-                      type="tel"
+                      type="tel" inputMode="tel" pattern="[\d\s+\-\(\)]{7,20}" title="Enter a valid phone number, for example 0803 123 4567"
                       required
                       defaultValue={initialValues.phone || ''}
                       autoComplete="tel"
@@ -623,21 +589,14 @@ export default function ApplicationForm() {
       <SuccessModal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
-        title={submittedData?.mode === 'employer' ? 'Corporate Application Received!' : 'Loan Request Submitted!'}
+        title={submittedData?.mode === 'employer' ? 'Application received' : 'Loan request received'}
         badgeText={submittedData?.mode === 'employer' ? 'Corporate Partnership Registration' : 'Salary Advance Application'}
-        subtitle={
-          <span>
-            Thank you{submittedData?.name ? `, ${submittedData.name}` : ''}. We have received your {submittedData?.mode === 'employer' ? 'corporate partnership registration' : 'salary loan application'}.
-          </span>
-        }
+        subtitle={submittedData?.mode === 'employer'
+          ? 'Thank you. Our partnerships team will review your application and contact you within 24 hours.'
+          : 'Thank you. Our team will review your request and contact you within 24 hours.'}
         details={modalDetails}
-        notice={
-          <span>
-            Our operations desk in Victoria Island, Lagos will verify your submission and reach out to <strong>{submittedData?.email}</strong> within 24 business hours.
-          </span>
-        }
         whatsappUrl={whatsappInquiryUrl}
-        whatsappText="Chat with Onboarding on WhatsApp"
+        whatsappText="Chat on WhatsApp"
         phoneHref="tel:07086429380"
         phoneText="Call Desk: 07086429380"
         secondaryText="Done"

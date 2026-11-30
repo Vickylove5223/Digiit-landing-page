@@ -1,3 +1,4 @@
+import { withBase } from '@/lib/paths'
 export default function Team() {
   return (
     <section className="team" id="team">
@@ -17,7 +18,7 @@ export default function Team() {
             <p>
               From your 48-hour onboarding to everyday questions from HR and staff, a dedicated Digiit contact is with you at every step. We handle risk, administration, capital and compliance, so you don&apos;t have to.
             </p>
-            <a className="btn btn-primary" href="#contact">Talk to our team</a>
+            <a className="btn btn-primary" href={withBase('/contact#message')}>Talk to our team</a>
           </div>
         </div>
       </div>

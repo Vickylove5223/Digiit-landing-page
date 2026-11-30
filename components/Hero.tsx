@@ -13,10 +13,14 @@ function HeroText({ split }: { split: boolean }) {
         Digiit gives your employees instant, confidential access to salary-backed loans, at zero cost and zero risk to your organization.
       </p>
       <div className="hero-ctas">
-        <a href="#contact" className="hero-cta-primary">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
-            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+        <a href={withBase('/apply?mode=employer')} className="hero-cta-primary">
+          {/* solid two-tone calendar-with-check icon */}
+          <svg className="hero-cta-cal" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="4" width="19" height="17.5" rx="4" fill="#27398a" />
+            <path d="M2.5 8a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v1.5h-19V8z" fill="#ef3932" />
+            <rect x="6.6" y="1.8" width="2.4" height="4.6" rx="1.2" fill="#12163a" />
+            <rect x="15" y="1.8" width="2.4" height="4.6" rx="1.2" fill="#12163a" />
+            <path d="M8.2 15.2l2.5 2.5 5-5.2" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           Book a demo
         </a>
@@ -111,7 +115,8 @@ export default function Hero({ variant = 'center' }: { variant?: 'center' | 'spl
           </div>
         </div>
         <div className="hero-crowd" aria-hidden="true">
-          {[0, 1].map(i => <img key={i} src={withBase('/images/hero-image.webp')} alt="" width={1600} height={781} fetchPriority={i === 0 ? 'high' : 'low'} decoding="async" />)}
+          <img className="hero-crowd-left" src={withBase('/images/hero-image.webp')} alt="" width={1600} height={781} fetchPriority="high" decoding="async" />
+          <img className="hero-crowd-right" src={withBase('/images/hero-team.webp')} alt="" width={1536} height={1024} decoding="async" />
         </div>
       </section>
     )

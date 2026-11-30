@@ -3,6 +3,8 @@ import { pageMeta } from '@/lib/seo'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import LeadersGrid from '@/components/LeadersGrid'
+import AboutCollage from '@/components/AboutCollage'
+import CoreValues from '@/components/CoreValues'
 
 export const metadata = pageMeta({
   title: 'About Us: Reimagining Employee Financial Dignity',
@@ -35,64 +37,53 @@ export default function AboutPage() {
               </div>
             </header>
 
-            <div className="fdt-hero-img-box" style={{ boxShadow: 'none' }}>
-              <img
-                src={withBase('/images/about-hero.webp')}
-                alt="Our team at Digiit"
-                width={1400}
-                height={1050}
-                fetchPriority="high"
-                className="fdt-hero-img"
-              />
-            </div>
+            <AboutCollage />
           </div>
         </section>
 
         {/* ================================================================
-            SECTION 2: PURPOSE (MISSION, VISION & CORE VALUES)
+            SECTION 2: PURPOSE (MISSION & VISION)
             ================================================================ */}
         <section className="fdt-section ab-purpose" aria-labelledby="ab-purpose-title">
           <div className="fdt-container">
             <header className="ab-head">
               <h2 id="ab-purpose-title">What drives everything we do</h2>
-              <p>Our mission, vision and values guide how we serve every employee and every company we partner with.</p>
+              <p>Our mission and vision guide how we serve every employee and every company we partner with.</p>
             </header>
 
+            <div className="ab-panel">
             <div className="ab-mv">
               <article className="ab-mv-card ab-mv-card--mission">
-                <span className="ab-mv-ico" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /></svg>
-                </span>
-                <h3>Our mission</h3>
-                <p>To provide innovative and customer-focused financial solutions, leveraging technology and exceptional service delivery.</p>
+                <div className="ab-mv-index">
+                  <span className="ab-mv-num">01</span>
+                  <h3>Our mission</h3>
+                </div>
+                <div className="ab-mv-body">
+                  <p className="ab-mv-statement">To provide innovative and customer-focused financial solutions, leveraging technology and exceptional service delivery.</p>
+                  <ul className="ab-mv-pillars">
+                    <li><span className="ab-mv-pill-ico"><img src={withBase('/images/values/disruption.svg')} alt="" width={26} height={26} loading="lazy" /></span>Innovative solutions</li>
+                    <li><span className="ab-mv-pill-ico"><img src={withBase('/images/values/professional-success.svg')} alt="" width={26} height={26} loading="lazy" /></span>Technology-led</li>
+                    <li><span className="ab-mv-pill-ico"><img src={withBase('/images/values/reputation.svg')} alt="" width={26} height={26} loading="lazy" /></span>Exceptional service</li>
+                  </ul>
+                </div>
               </article>
+
               <article className="ab-mv-card ab-mv-card--vision">
-                <span className="ab-mv-ico" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
-                </span>
-                <h3>Our vision</h3>
-                <p>To be the non-bank lending provider of choice for every Nigerian.</p>
+                <div className="ab-mv-index">
+                  <span className="ab-mv-num">02</span>
+                  <h3>Our vision</h3>
+                </div>
+                <div className="ab-mv-body">
+                  <p className="ab-mv-statement">To be the non-bank lending provider of choice for every Nigerian.</p>
+                  <ul className="ab-mv-pillars">
+                    <li><span className="ab-mv-pill-ico"><img src={withBase('/images/values/trust.svg')} alt="" width={26} height={26} loading="lazy" /></span>Non-bank lending</li>
+                    <li><span className="ab-mv-pill-ico"><img src={withBase('/images/values/target.svg')} alt="" width={26} height={26} loading="lazy" /></span>Provider of choice</li>
+                    <li><span className="ab-mv-pill-ico"><img src={withBase('/images/values/peopleFirst.svg')} alt="" width={26} height={26} loading="lazy" /></span>Every Nigerian</li>
+                  </ul>
+                </div>
               </article>
             </div>
 
-            <div className="ab-values">
-              <h3 className="ab-values-title">What we stand for</h3>
-              <ul className="ab-values-grid">
-                {[
-                  ['peopleFirst.svg', 'People First', 'We prioritize the needs, goals, and trust of our customers in every decision we make.'],
-                  ['trust.svg', 'Integrity', 'We operate with honesty and transparency. No hidden fees, no false promises.'],
-                  ['reputation.svg', 'Excellence', 'We strive to exceed expectations with world-class service and performance.'],
-                  ['disruption.svg', 'Innovation', 'We embrace technology and fresh thinking to deliver smarter financial solutions.'],
-                  ['target.svg', 'Customer Centric', 'We design every service around your needs, goals, and experience.'],
-                  ['professional-success.svg', 'Professionalism', 'We deliver with quality, clarity, and consistent standards.'],
-                ].map(([icon, title, text]) => (
-                  <li key={title} className="ab-value">
-                    <span className="ab-value-ico"><img src={withBase(`/images/values/${icon}`)} alt="" width={40} height={40} loading="lazy" /></span>
-                    <h4>{title}</h4>
-                    <p>{text}</p>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>
@@ -116,6 +107,11 @@ export default function AboutPage() {
             <LeadersGrid />
           </div>
         </section>
+
+        {/* ================================================================
+            SECTION 5: CORE VALUES
+            ================================================================ */}
+        <CoreValues />
 
       </main>
       <Footer />
