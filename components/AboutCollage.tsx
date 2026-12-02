@@ -1,7 +1,5 @@
 import { withBase } from '@/lib/paths'
 
-const FUNDIT_IMG = 'https://fundit.com.ng/_next/image?url=%2Fleadership%2F'
-
 /**
  * Photo collage under the About hero (layout modelled on cowrywise.com/about).
  * Slot order: 0 = wide centre feature, 1-2 = left stack, 3-4 = right stack, 5-6 = far-right stack.
@@ -10,12 +8,13 @@ const FUNDIT_IMG = 'https://fundit.com.ng/_next/image?url=%2Fleadership%2F'
  */
 const SLOTS: { src: string; alt: string; pos?: string }[] = [
   { src: withBase('/images/about-hero.webp'), alt: 'The Digiit team together in branded T-shirts', pos: 'center 35%' },
-  { src: withBase('/images/leader-chairman.webp'), alt: 'Olaleye Adebiyi, Chairman', pos: 'center 20%' },
-  { src: withBase('/images/leader-umma.webp'), alt: 'Umma Yusuf Aboki, Independent Non-Executive Director', pos: 'center 20%' },
-  { src: withBase('/images/leader-md.webp'), alt: 'Wole Ajomale, Managing Director', pos: 'center 20%' },
-  { src: `${FUNDIT_IMG}gm-new.jpeg&w=640&q=75`, alt: 'Tayo Ogunjobi, General Manager, Operations and Risk Management', pos: 'center 20%' },
-  { src: withBase('/images/leader-ed.webp'), alt: 'Bolaji Shenjobi, Executive Director', pos: 'center 20%' },
-  { src: `${FUNDIT_IMG}ayodeji-new.jpeg&w=640&q=75`, alt: 'Ayodeji Adebayo, Chief Financial Officer', pos: 'center 20%' },
+  // Cultural Friday celebration (from @funditfinancials on Instagram)
+  { src: withBase('/images/about-event-01.webp'), alt: 'Colleagues laughing together at the Cultural Friday celebration', pos: 'center 30%' },
+  { src: withBase('/images/about-event-02.webp'), alt: 'A team member speaking at the Cultural Friday celebration', pos: 'center 25%' },
+  { src: withBase('/images/about-event-03.webp'), alt: 'An award being presented at the Cultural Friday celebration', pos: 'center 30%' },
+  { src: withBase('/images/about-event-04.webp'), alt: 'Three colleagues in traditional attire at Cultural Friday', pos: 'center 25%' },
+  { src: withBase('/images/about-event-05.webp'), alt: 'A group of colleagues sharing a laugh outdoors', pos: 'center 35%' },
+  { src: withBase('/images/about-event-06.webp'), alt: 'Two colleagues smiling at the Cultural Friday celebration', pos: 'center 40%' },
 ]
 
 function Media({ slot, className, priority }: { slot: (typeof SLOTS)[number]; className: string; priority?: boolean }) {

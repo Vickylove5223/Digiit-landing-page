@@ -3155,11 +3155,11 @@ footer.footer-harmony {
   font-family: var(--f-body);
 }
 
+/* Same width and side spacing as the homepage .wrap */
 .fdt-container {
-  max-width: 1180px;
+  width: min(1180px, 100% - 2.5rem);
   margin: 0 auto;
-  padding: 0 1.25rem;
-  width: 100%;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -3396,7 +3396,7 @@ footer.footer-harmony {
 
 .fdt-leaders-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.75rem;
   margin-bottom: 2.5rem;
 }
@@ -3438,7 +3438,7 @@ footer.footer-harmony {
 
 .fdt-leader-name {
   font-family: var(--f-display);
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--ink);
   margin: 0 0 0.25rem;
@@ -3447,7 +3447,7 @@ footer.footer-harmony {
 
 .fdt-leader-role {
   font-family: var(--f-body);
-  font-size: 0.925rem;
+  font-size: 1.08rem;
   color: var(--muted);
   margin: 0;
   line-height: 1.4;
@@ -3763,10 +3763,10 @@ footer.footer-harmony {
     gap: 1.75rem;
   }
   .fdt-leader-name {
-    font-size: 1rem;
+    font-size: 1.4rem;
   }
   .fdt-leader-role {
-    font-size: 0.78rem;
+    font-size: 1.05rem;
   }
   .fdt-float-card {
     margin-left: 0 !important;
@@ -7826,15 +7826,16 @@ footer.footer-harmony {
 
 /* About: photo collage under the hero (cowrywise-style) */
 .ab-collage { display: grid; grid-template-columns: 1fr 2.2fr 1fr 1fr; gap: 14px; height: clamp(320px, 38vw, 460px); margin-top: clamp(2rem, 4vw, 3rem); }
-.ab-collage-col { display: grid; grid-template-rows: 1.1fr 1fr; gap: 14px; min-height: 0; }
-.ab-collage-col:nth-child(3) { grid-template-rows: 1fr 1.15fr; }
+/* minmax(0, ...) stops the photos' own height from stretching the rows past the collage height */
+.ab-collage-col { display: grid; grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; min-height: 0; }
+.ab-collage-col:nth-child(3) { grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr); }
 .ab-collage-feature { min-height: 0; }
-.ab-collage-item { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; background: #eef1f8; }
+.ab-collage-item { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 14px; background: #eef1f8; }
 @media (max-width: 760px) {
-  .ab-collage { grid-template-columns: 1fr 1fr; height: auto; }
-  .ab-collage-feature { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 3; }
-  .ab-collage-col { grid-template-rows: none; grid-auto-rows: 170px; }
-  .ab-collage-col:nth-child(4) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
+  /* Phones: team photo full width, then the six photos in an even 2-column grid */
+  .ab-collage { grid-template-columns: 1fr 1fr; grid-template-rows: 250px; grid-auto-rows: 180px; height: auto; gap: 10px; }
+  .ab-collage-col { display: contents; }
+  .ab-collage-feature { grid-column: 1 / -1; grid-row: 1; }
 }
 
 /* Team groups */
@@ -7842,8 +7843,9 @@ footer.footer-harmony {
 .fdt-leaders-grid + .fdt-team-group { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 
 /* Core values (cowrywise-style list + illustration) */
-.cv-section { background: #f4f6fc; padding: clamp(3.5rem, 7vw, 6rem) 0; }
-.cv-title { margin: 0 0 clamp(2rem, 4vw, 3rem); text-align: center; font-family: var(--f-display); font-size: clamp(1.9rem, 3.6vw, 2.75rem); letter-spacing: -0.02em; color: #12163a; }
+.cv-section { background: #fff; padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.cv-title { margin: 0 0 0.85rem; text-align: center; font-family: var(--f-display); font-size: clamp(1.9rem, 3.6vw, 2.75rem); letter-spacing: -0.02em; color: #12163a; }
+.cv-sub { margin: 0 auto clamp(2rem, 4vw, 3rem); max-width: 560px; text-align: center; font-size: 1.05rem; line-height: 1.6; color: #4b547a; }
 .cv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; max-width: 960px; margin: 0 auto; }
 .cv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
 .cv-list button { display: inline-flex; align-items: center; gap: 0.6rem; border: 0; background: none; cursor: pointer; padding: 0.4rem 0; font-family: var(--f-display); font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 600; letter-spacing: -0.015em; color: #b6bcd3; transition: color 0.2s; }
@@ -7864,3 +7866,33 @@ footer.footer-harmony {
   .cv-art, .cv-text { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { .cv-art, .cv-text { animation: none; } }
+
+/* Section subtexts: never smaller than 18px (placed last so it wins at every breakpoint) */
+.how-header .sub,
+.stream-t-header .sub,
+.fdt-hero-sub,
+.cv-sub,
+.cv-text,
+.apply-hero-lead,
+.blog-hero-lead,
+.legal-lead {
+  font-size: 1.125rem;
+}
+
+/* Core values: on desktop the description sits directly under the selected value name */
+.cv-item-text { display: none; }
+@media (min-width: 761px) {
+  .cv-panel > .cv-text { display: none; }
+  .cv-list li { display: flex; flex-direction: column; align-items: flex-end; }
+  .cv-item-text {
+    display: block;
+    margin: 0.15rem 1.1rem 0.6rem 0;
+    max-width: 320px;
+    text-align: right;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: #4b547a;
+    animation: cv-in 0.35s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .cv-item-text { animation: none; } }

@@ -104,6 +104,7 @@ export default function CoreValues() {
     <section className="fdt-section cv-section" aria-labelledby="cv-title">
       <div className="fdt-container">
         <h2 id="cv-title" className="cv-title">What we stand for</h2>
+        <p className="cv-sub">Our values shape how we treat every customer, partner and colleague, and how we build every product.</p>
         <div className="cv-grid" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <ul className="cv-list" role="tablist" aria-label="Our core values">
             {VALUES.map((item, i) => (
@@ -120,15 +121,16 @@ export default function CoreValues() {
                   {item.name}
                   <span className="cv-dot" aria-hidden="true" />
                 </button>
+                {i === active && <p key={`${item.key}-inline`} className="cv-item-text">{item.text}</p>}
               </li>
             ))}
           </ul>
 
           <div id="cv-panel" role="tabpanel" aria-labelledby={`cv-tab-${v.key}`} className="cv-panel">
+            <p key={`${v.key}-t`} className="cv-text">{v.text}</p>
             <div key={v.key} className="cv-art" style={{ background: v.bg }}>
               {ART[v.key]}
             </div>
-            <p key={`${v.key}-t`} className="cv-text">{v.text}</p>
           </div>
         </div>
       </div>

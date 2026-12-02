@@ -120,7 +120,6 @@ const MANAGEMENT: { name: string; role: string; photo: string }[] = [
   { name: 'Olufemi Onabiyi', role: 'Head, Business Development', photo: `${FUNDIT_IMG}femi-new-crop.jpeg&w=640&q=75` },
   { name: 'Tayo Ogunjobi', role: 'General Manager, Operations and Risk Management', photo: `${FUNDIT_IMG}gm-new.jpeg&w=640&q=75` },
   { name: 'Ayodeji Adebayo', role: 'Chief Financial Officer', photo: `${FUNDIT_IMG}ayodeji-new.jpeg&w=640&q=75` },
-  { name: 'Olawale Babsalaam', role: 'Head, Human Resources', photo: `${FUNDIT_IMG}olawale-babsalaam-new.jpeg&w=640&q=75` },
   { name: 'Bakrin Babalola', role: 'Head, Digital Lending', photo: `${FUNDIT_IMG}bakrin-2.jpeg&w=640&q=75` },
 ]
 
