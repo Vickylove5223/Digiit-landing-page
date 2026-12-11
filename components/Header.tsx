@@ -19,7 +19,7 @@ export default function Header() {
           <li><a href={withBase('/')} onClick={close}>Home</a></li>
           <li><a href={withBase('/about')} onClick={close}>About us</a></li>
           <li><a href={withBase('/contact')} onClick={close}>Contact us</a></li>
-          <li><a href={withBase('/blog')} onClick={close}>Blog</a></li>
+          <li><a href={withBase('/blog')} onClick={close}>Our Blog</a></li>
         </ul>
         <a className="btn" href={withBase('/apply')}>Apply now</a>
         <button

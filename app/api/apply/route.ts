@@ -18,15 +18,6 @@ const TIMELINE = [
   'Next month',
   'Evaluating options for next quarter',
 ] as const
-const SALARY = ['₦70,000 – ₦150,000', '₦150,000 – ₦400,000', '₦400,000 – ₦1,000,000', '₦1,000,000+'] as const
-const PURPOSE = [
-  'School Fees',
-  'House Rent',
-  'Medical Expenses',
-  'Vehicle / Home Repairs',
-  'Family Support',
-  'Other Emergency',
-] as const
 const PARTNER = [
   'Yes, my company is already registered',
   'Not sure, please verify with my HR',
@@ -43,6 +34,7 @@ export async function POST(request: Request) {
     if (!mode) return badRequest('Invalid application mode selected.')
 
     const name = cleanLine(body.name, 120)
+    const jobTitle = cleanLine(body.jobTitle, 120)
     const email = cleanLine(body.email, 254)
     const phone = cleanLine(body.phone, 20)
 
@@ -72,19 +64,19 @@ export async function POST(request: Request) {
       return NextResponse.json({
         success: true,
         message: 'Your corporate partnership application has been received successfully.',
-        data: { mode, company, name, email },
+        data: { mode, company, name, jobTitle, email },
       })
     }
 
     const employer = cleanLine(body.employer, 160)
-    const salaryRange = oneOf(body.salaryRange, SALARY) ?? '₦150,000 – ₦400,000'
-    const purpose = oneOf(body.purpose, PURPOSE) ?? 'Other Emergency'
+    const salaryRange = cleanLine(body.salaryRange, 40)
+    const purpose = cleanLine(body.purpose, 120)
     const partnerStatus = oneOf(body.partnerStatus, PARTNER) ?? 'Not sure, please verify with my HR'
     const loanAmount = cleanNumber(body.loanAmount, 100_000, 50_000_000)
     const tenor = cleanNumber(body.tenor, 1, 24)
 
-    if (!name || !email || !phone || !employer) {
-      return badRequest('Full legal name, email, phone number, and employer name are required.')
+    if (!name || !email || !phone || !employer || !salaryRange || !purpose) {
+      return badRequest('Full legal name, email, phone number, company, salary, and loan purpose are required.')
     }
     if (!EMAIL_RE.test(email)) return badRequest('Please provide a valid email address.')
     if (!PHONE_RE.test(phone)) return badRequest('Please provide a valid phone number.')

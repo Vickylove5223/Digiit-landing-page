@@ -7973,3 +7973,158 @@ footer.footer-harmony {
 .blog-load-more-btn:hover,
 .success-modal-btn-wa,
 .success-modal-btn-wa:hover { box-shadow: none; }
+
+/* Apply page: split layout, no header/hero. Form left, image right. */
+.apply-split-page { background: #fff; min-height: 100vh; }
+.apply-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+}
+.apply-split-left {
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+  max-width: 760px;
+  width: 100%;
+  margin-inline: auto;
+}
+.apply-split-brand { display: inline-flex; margin-bottom: 1.25rem; }
+.apply-split-brand img { height: 46px; width: auto; display: block; }
+.apply-split-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  margin: 0 0 0.6rem;
+  color: #12163a;
+}
+.apply-split-sub { margin: 0 0 1.5rem; font-size: 1.1rem; color: #4b547a; }
+.apply-split-left .apply-main-layout { max-width: none; margin: 0; }
+.apply-split-right { display: none; }
+@media (min-width: 921px) {
+  .apply-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .apply-split-left { max-width: none; margin: 0; padding-right: clamp(2rem, 4vw, 4rem); }
+  .apply-split-right {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 0;
+    overflow: hidden;
+  }
+  .apply-split-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+  .apply-split-pitch {
+    position: relative;
+    padding: clamp(2.5rem, 6vh, 4.5rem) clamp(1.5rem, 3.5vw, 3.5rem) 0;
+    color: #fff;
+  }
+  .apply-split-pitch h2 {
+    margin: 0 0 0.85rem;
+    color: #fff;
+    font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+    line-height: 1.12;
+    max-width: 22ch;
+  }
+  .apply-split-pitch p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.55;
+    max-width: 34rem;
+  }
+  .apply-split-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    background:
+      radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+      radial-gradient(circle at 70% 30%, rgba(146, 164, 255, 0.4) 0%, transparent 55%),
+      linear-gradient(160deg, var(--indigo-deep) 0%, var(--indigo) 55%, #34489e 100%);
+    background-size: 24px 24px, 100% 100%, 100% 100%;
+  }
+  .apply-split-right img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-height: 62%;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+  }
+}
+.apply-split-left .ap-body { padding: 0; background: transparent; }
+.apply-split-left .ap-body .contact-form { border: 0; padding: 0; border-radius: 0; }
+
+/* Apply page: audience switch styled as tabs (underline) */
+.apply-split-left .apply-tabs-wrap {
+  display: flex;
+  gap: 0;
+  margin: 0 0 1.5rem;
+  border-bottom: 1px solid #e0e4ef;
+}
+.apply-split-left .apply-tab-card {
+  flex: 1;
+  justify-content: center;
+  padding: 0.9rem 0.75rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  margin-bottom: -1px;
+  box-shadow: none;
+}
+.apply-split-left .apply-tab-card:hover { background: transparent; border-bottom-color: #c9d3f2; }
+.apply-split-left .apply-tab-card.active { background: transparent; border-bottom-color: var(--indigo); }
+.apply-split-left .apply-radio-circle { display: none; }
+.apply-split-left .apply-tab-label { color: #6b7190; font-size: 1.05rem; }
+.apply-split-left .apply-tab-card.active .apply-tab-label,
+.apply-split-left .apply-tab-card:hover .apply-tab-label { color: var(--indigo); }
+.apply-split-left .apply-tab-card:focus-visible { outline: 2px solid var(--indigo); outline-offset: -2px; }
+
+/* Apply page: loan calculator styled as regular form fields */
+.apply-split-left .apply-calc-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.apply-split-left .apply-calc-top { display: block; margin: 0; }
+.apply-split-left .apply-calc-top span,
+.apply-split-left .apply-tenor-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #12163a;
+  margin: 0;
+}
+.apply-split-left .apply-calc-amount {
+  margin-top: 0.5rem;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  padding: 0 1.05rem;
+  border: 1px solid #d5dbe8;
+  border-radius: 14px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #12163a;
+}
+.apply-split-left .apply-calc-slider { margin: 0.5rem 0 0; }
+.apply-split-left .apply-calc-range { margin: 0 0 0.75rem; }
+.apply-split-left .apply-tenor-chips { margin: 0 0 0.75rem; }
+.apply-split-left .apply-tenor-chip { border-color: #d5dbe8; border-radius: 14px; padding: 0.85rem 0.4rem; }
+.apply-split-left .apply-calc-summary { border-color: #d5dbe8; border-radius: 14px; }
+
+/* Apply page: active tenor chip in brand red */
+.apply-split-left .apply-tenor-chip.active { background: #ef3932; border-color: #ef3932; color: #fff; }

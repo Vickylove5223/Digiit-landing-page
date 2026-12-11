@@ -34,6 +34,7 @@ export default function ApplicationForm() {
     email: string
     phone?: string
     company?: string
+    jobTitle?: string
     employer?: string
     mode: AppMode
     staff?: string
@@ -104,6 +105,7 @@ export default function ApplicationForm() {
     if (mode === 'employer') {
       payload.company = (data.get('company') as string)?.trim() || ''
       payload.name = (data.get('name') as string)?.trim() || ''
+      payload.jobTitle = (data.get('jobTitle') as string)?.trim() || ''
       payload.email = (data.get('email') as string)?.trim() || ''
       payload.phone = (data.get('phone') as string)?.trim() || ''
       payload.staff = (data.get('staff') as string) || ''
@@ -115,8 +117,8 @@ export default function ApplicationForm() {
       payload.email = (data.get('email') as string)?.trim() || ''
       payload.phone = (data.get('phone') as string)?.trim() || ''
       payload.employer = (data.get('employer') as string)?.trim() || ''
-      payload.salaryRange = (data.get('salaryRange') as string) || ''
-      payload.purpose = (data.get('purpose') as string) || ''
+      payload.salaryRange = (data.get('salaryRange') as string)?.trim() || ''
+      payload.purpose = (data.get('purpose') as string)?.trim() || ''
       payload.partnerStatus = (data.get('partnerStatus') as string) || ''
       payload.loanAmount = loanAmount
       payload.tenor = tenor
@@ -148,6 +150,7 @@ export default function ApplicationForm() {
         email: payload.email,
         phone: payload.phone,
         company: payload.company,
+        jobTitle: payload.jobTitle,
         employer: payload.employer,
         mode,
         staff: payload.staff,
@@ -189,7 +192,7 @@ export default function ApplicationForm() {
       return [
         { label: 'Application Type', value: 'Employer Corporate Partnership' },
         ...(submittedData.company ? [{ label: 'Company Name', value: submittedData.company }] : []),
-        { label: 'Contact Person', value: submittedData.name },
+        { label: 'Contact Person', value: submittedData.jobTitle ? `${submittedData.name}, ${submittedData.jobTitle}` : submittedData.name },
         { label: 'Official Work Email', value: submittedData.email },
         ...(submittedData.phone ? [{ label: 'Phone Number', value: submittedData.phone }] : []),
         ...(submittedData.staff ? [{ label: 'Staff Count', value: `${submittedData.staff} staff` }] : []),
@@ -259,7 +262,7 @@ export default function ApplicationForm() {
             {/* Subtext below selection cards */}
             <p className="apply-mode-subtext">
               {mode === 'employer'
-                ? 'Join 40+ leading companies in Nigeria offering financial peace of mind with zero balance-sheet risk.'
+                ? 'Join other leading companies in Nigeria giving their employees instant, private access to salary-backed loans, with zero cost and zero risk to the business.'
                 : 'Borrow against your verified salary. Deducted automatically on payday with no embarrassing calls or collateral.'}
             </p>
 
@@ -320,21 +323,6 @@ export default function ApplicationForm() {
                     </button>
                   ))}
                 </div>
-
-                <div className="apply-calc-summary">
-                  <div className="apply-calc-summary-item">
-                    <span>Monthly Deduction</span>
-                    <strong className="highlight-red">{formatNaira(monthlyDeduction)}</strong>
-                  </div>
-                  <div className="apply-calc-summary-item">
-                    <span>Interest Rate</span>
-                    <strong>3.5% / month</strong>
-                  </div>
-                  <div className="apply-calc-summary-item">
-                    <span>Collateral</span>
-                    <strong style={{ color: '#0f7a4c' }}>Zero Required</strong>
-                  </div>
-                </div>
               </div>
             )}
 
@@ -360,7 +348,7 @@ export default function ApplicationForm() {
 
                   <div className="contact-field">
                     <label htmlFor="emp-name">
-                      Your Full Name &amp; Title
+                      Your Full Name
                     </label>
                     <input
                       id="emp-name"
@@ -369,13 +357,28 @@ export default function ApplicationForm() {
                       required
                       defaultValue={initialValues.name || ''}
                       autoComplete="name"
-                      placeholder="e.g. Folake Sanusi (HR Director)"
+                      placeholder="e.g. Folake Sanusi"
                       className="contact-input"
                     />
                   </div>
                 </div>
 
                 <div className="contact-form-row">
+                  <div className="contact-field">
+                    <label htmlFor="emp-title">
+                      Job Title
+                    </label>
+                    <input
+                      id="emp-title"
+                      name="jobTitle"
+                      type="text"
+                      required
+                      autoComplete="organization-title"
+                      placeholder="e.g. HR Director"
+                      className="contact-input"
+                    />
+                  </div>
+
                   <div className="contact-field">
                     <label htmlFor="emp-email">
                       Official Work Email
@@ -391,7 +394,9 @@ export default function ApplicationForm() {
                       className="contact-input"
                     />
                   </div>
+                </div>
 
+                <div className="contact-form-row">
                   <div className="contact-field">
                     <label htmlFor="emp-phone">
                       Phone Number
@@ -407,9 +412,7 @@ export default function ApplicationForm() {
                       className="contact-input"
                     />
                   </div>
-                </div>
 
-                <div className="contact-form-row">
                   <div className="contact-field">
                     <label htmlFor="emp-staff">
                       Total Number of Staff
@@ -421,7 +424,9 @@ export default function ApplicationForm() {
                       <option value="500+">500+ staff</option>
                     </select>
                   </div>
+                </div>
 
+                <div className="contact-form-row">
                   <div className="contact-field">
                     <label htmlFor="emp-location">
                       Headquarters State
@@ -436,7 +441,6 @@ export default function ApplicationForm() {
                       className="contact-input"
                     />
                   </div>
-                </div>
 
                 <div className="contact-field">
                   <label htmlFor="emp-timeline">
@@ -448,6 +452,7 @@ export default function ApplicationForm() {
                     <option value="Next month">Next month</option>
                     <option value="Evaluating options for next quarter">Evaluating options for next quarter</option>
                   </select>
+                </div>
                 </div>
 
                 <div className="contact-field">
@@ -519,7 +524,7 @@ export default function ApplicationForm() {
 
                   <div className="contact-field">
                     <label htmlFor="usr-employer">
-                      Current Employer Name
+                      Current Company
                     </label>
                     <input
                       id="usr-employer"
@@ -538,26 +543,30 @@ export default function ApplicationForm() {
                     <label htmlFor="usr-salary">
                       Net Monthly Take-Home Salary
                     </label>
-                    <select id="usr-salary" name="salaryRange" required className="contact-select" defaultValue="₦150,000 – ₦400,000">
-                      <option value="₦70,000 – ₦150,000">₦70,000 – ₦150,000</option>
-                      <option value="₦150,000 – ₦400,000">₦150,000 – ₦400,000</option>
-                      <option value="₦400,000 – ₦1,000,000">₦400,000 – ₦1,000,000</option>
-                      <option value="₦1,000,000+">₦1,000,000+</option>
-                    </select>
+                    <input
+                      id="usr-salary"
+                      name="salaryRange"
+                      type="text"
+                      inputMode="numeric"
+                      required
+                      placeholder="e.g. ₦250,000"
+                      className="contact-input"
+                    />
                   </div>
 
                   <div className="contact-field">
                     <label htmlFor="usr-purpose">
                       Primary Purpose of Loan
                     </label>
-                    <select id="usr-purpose" name="purpose" required className="contact-select" defaultValue="School Fees">
-                      <option value="School Fees">School Fees</option>
-                      <option value="House Rent">House Rent</option>
-                      <option value="Medical Expenses">Medical Expenses</option>
-                      <option value="Vehicle / Home Repairs">Vehicle / Home Repairs</option>
-                      <option value="Family Support">Family Support</option>
-                      <option value="Other Emergency">Other Emergency</option>
-                    </select>
+                    <input
+                      id="usr-purpose"
+                      name="purpose"
+                      type="text"
+                      required
+                      maxLength={120}
+                      placeholder="e.g. School fees"
+                      className="contact-input"
+                    />
                   </div>
                 </div>
 

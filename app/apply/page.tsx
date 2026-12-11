@@ -1,6 +1,5 @@
 import { pageMeta } from '@/lib/seo'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import { withBase } from '@/lib/paths'
 import ApplicationForm from '@/components/ApplicationForm'
 
 export const metadata = pageMeta({
@@ -16,32 +15,36 @@ export const metadata = pageMeta({
 export default function ApplyPage() {
   return (
     <>
-      <Header />
-      <main id="top" className="apply-page-main">
-        {/* Hero Section */}
-        <section className="apply-hero-section">
-          <div className="wrap">
-            <div className="apply-hero-content">
-              <h1 className="apply-hero-title" style={{ color: '#ffffff' }}>
-                Start your application.
-              </h1>
-
-              <p className="apply-hero-lead">
-                Fill in the details below and we&apos;ll get back to you within 24 hours.
+      <main id="top" className="apply-page-main apply-split-page">
+        <div className="apply-split">
+          <div className="apply-split-left">
+            <a href={withBase('/')} className="apply-split-brand" aria-label="Digiit home">
+              <img src={withBase('/brand/digiit-icon-colour.svg')} alt="" width={34} height={46} />
+            </a>
+            <h1 className="apply-split-title">Start your application.</h1>
+            <p className="apply-split-sub">
+              Fill in the details below and we&apos;ll get back to you within 24 hours.
+            </p>
+            <div className="ap-body"><ApplicationForm /></div>
+          </div>
+          <aside className="apply-split-right">
+            <div className="apply-split-pitch">
+              <h2>Financial peace of mind for your whole team.</h2>
+              <p>
+                Instant, private salary-backed loans that repay automatically on payday. No collateral and no
+                embarrassing calls.
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* Dual Mode Form Section */}
-        <section className="ap-body">
-          <div className="wrap">
-            <ApplicationForm />
-          </div>
-        </section>
-
+            <img
+              src={withBase('/images/hero-team.webp')}
+              alt=""
+              width={1170}
+              height={780}
+              fetchPriority="high"
+            />
+          </aside>
+        </div>
       </main>
-      <Footer />
     </>
   )
 }
