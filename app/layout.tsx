@@ -134,7 +134,7 @@ const organizationLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG" className={`${inter.variable} ${gravity.variable}`}>
-      <body>
+      <body suppressHydrationWarning>
         <JsonLd data={organizationLd} />
         {children}
         <WhatsAppWidget />

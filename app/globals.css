@@ -286,10 +286,10 @@ header.top .nav {
   transition: transform 0.6s ease;
   pointer-events: none;
 }
-.hero-cta-primary .hero-cta-cal { width: 22px; height: 22px; flex-shrink: 0; }
+.hero-cta-primary .hero-cta-cal { width: 20px; height: 20px; flex-shrink: 0; }
 .hero-cta-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(10, 14, 50, 0.4); }
 .hero-cta-primary:hover::after { transform: translateX(120%); }
-.hero-cta-primary:hover .hero-cta-cal { transform: rotate(-8deg) scale(1.1); }
+.hero-cta-primary:hover .hero-cta-cal { transform: translateX(4px); }
 .hero-cta-primary .hero-cta-cal { transition: transform 0.25s; }
 .hero-cta-primary:active, .hero-cta-ghost:active { transform: translateY(0) scale(0.97); }
 .hero-cta-primary:focus-visible, .hero-cta-ghost:focus-visible { outline: 3px solid rgba(255,255,255,0.7); outline-offset: 3px; }
@@ -7961,3 +7961,15 @@ footer.footer-harmony {
 /* Apply form: no tinted wrapper, outlined card instead */
 .ap-body .apply-main-layout { background: transparent; padding: 0; border-radius: 0; }
 .ap-body .contact-form { border: 1px solid #d5dbe8; box-shadow: none; }
+
+/* CTAs: no drop shadows */
+.hero-cta-primary,
+.hero-cta-primary:hover,
+.hero-cta-ghost,
+.hero-cta-ghost:hover,
+.fdt-apply-btn,
+.fdt-apply-btn:hover,
+.blog-load-more-btn,
+.blog-load-more-btn:hover,
+.success-modal-btn-wa,
+.success-modal-btn-wa:hover { box-shadow: none; }

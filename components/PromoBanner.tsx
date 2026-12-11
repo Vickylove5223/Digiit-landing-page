@@ -16,7 +16,7 @@ export default function PromoBanner() {
               <path d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
               <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
             </svg>
-            Book a demo
+            Get Started
           </a>
           <a
             href={TALK_TO_SALES_WHATSAPP_URL}

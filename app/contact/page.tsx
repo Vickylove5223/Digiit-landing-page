@@ -32,7 +32,7 @@ export default function ContactPage() {
           <div className="wrap">
             <h1 className="contact-harmony-title">Let&rsquo;s talk about your team</h1>
             <p className="contact-harmony-sub">
-              Book a demo, partner with us, or get help with your loan. We respond within 24 hours.
+              Get started, partner with us, or get help with your loan. We respond within 24 hours.
             </p>
           </div>
         </section>

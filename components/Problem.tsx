@@ -89,7 +89,7 @@ export default function Problem({ showCompare, hideSlider }: { showCompare?: boo
               <ellipse cx="23" cy="14.5" rx="12.5" ry="9" fill="#ef3932" />
               <ellipse cx="18" cy="11" rx="4.5" ry="2.6" fill="#fff" opacity="0.55" />
             </svg>
-            <h2>Note, your people are borrowing, <br />why not make it safe &amp; cheaper for them.</h2>
+            <h2>Your people are already borrowing, <br />why not make it safe &amp; cheaper for them.</h2>
             <p className="sub">
               When money runs out before the month does, staff turn to loan apps or ask HR for an
               advance. Both cost your business: <mark>in focus, in time and in trust.</mark>

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { guardFormRequest, cleanText, cleanLine, oneOf, EMAIL_RE, PHONE_RE, maskEmail, badRequest } from '@/lib/security'
 
-const TOPICS = ['Book a demo', 'Partner with Digiit', 'Loan support', 'Something else'] as const
+const TOPICS = ['Get Started', 'Partner with Digiit', 'Loan support', 'Something else'] as const
 
 export async function POST(request: Request) {
   try {

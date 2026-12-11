@@ -6,7 +6,7 @@ import { getWhatsAppUrl, WHATSAPP_RAW_PHONE } from '@/lib/whatsapp'
 import SuccessModal, { type SuccessModalDetail } from '@/components/SuccessModal'
 
 const TOPICS = [
-  { id: 'demo', label: 'Book a demo' },
+  { id: 'demo', label: 'Get Started' },
   { id: 'partner', label: 'Partner with Digiit' },
   { id: 'support', label: 'Loan support' },
   { id: 'other', label: 'Something else' },
@@ -15,7 +15,7 @@ const TOPICS = [
 export default function ContactForm() {
   const [topic, setTopic] = useState<string>('demo')
 
-  // Links such as "Book a demo" arrive with ?topic=demo, pre-selecting the topic.
+  // Links such as "Get Started" arrive with ?topic=demo, pre-selecting the topic.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get('topic')
     if (t && TOPICS.some(x => x.id === t)) setTopic(t)
@@ -235,7 +235,7 @@ export default function ContactForm() {
               </>
             ) : (
               <>
-                <span>Send message</span>
+                <span>Submit message</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </>
             )}
