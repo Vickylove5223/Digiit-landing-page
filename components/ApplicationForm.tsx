@@ -5,7 +5,7 @@ import SuccessModal, { type SuccessModalDetail } from '@/components/SuccessModal
 
 type AppMode = 'employer' | 'employee'
 
-const MONTHLY_RATE = 0.05 // 5% per month
+const MONTHLY_RATE = 0.035 // 3.5% per month
 const LOAN_MIN = 100_000
 const LOAN_MAX = 50_000_000
 const TENORS = [3, 6, 9, 12, 18] // months
@@ -328,7 +328,7 @@ export default function ApplicationForm() {
                   </div>
                   <div className="apply-calc-summary-item">
                     <span>Interest Rate</span>
-                    <strong>5% / month</strong>
+                    <strong>3.5% / month</strong>
                   </div>
                   <div className="apply-calc-summary-item">
                     <span>Collateral</span>

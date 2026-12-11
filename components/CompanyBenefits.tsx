@@ -17,7 +17,7 @@ export default function CompanyBenefits() {
     <section className="bx" id="for-companies" aria-label="Benefits for HR and leadership">
       <div className="wrap">
         <div className="bx-head">
-          <h2>For HR &amp; leadership,<br />Managing staff loans can be a Mess.</h2>
+          <h2>For HR &amp; leadership:<br />managing staff loans can be a mess.</h2>
           <p>Give your staff a safety net without touching your cash or taking on risk. Digiit runs the whole thing for you.</p>
         </div>
 

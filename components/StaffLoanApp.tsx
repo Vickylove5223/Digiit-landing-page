@@ -34,7 +34,7 @@ function LoanRequestPhone() {
 
         <div className="lr-summary">
           <div><span>Monthly salary deduction</span><b>₦1,684,333</b></div>
-          <div><span>Interest</span><b>4% per month</b></div>
+          <div><span>Interest</span><b>3.5% per month</b></div>
           <div><span>Collateral</span><b className="ok">None</b></div>
         </div>
 
@@ -50,7 +50,7 @@ export default function StaffLoanApp() {
     <section className="staff-loan">
       <div className="wrap staff-loan-grid">
         <div className="staff-loan-text">
-          <h2>Your staff Borrow in minutes,<br />and Repay from salary.</h2>
+          <h2>Your staff borrow in minutes,<br />and repay from their salary.</h2>
           <p className="sub">
             With Digiit, your staff can easily take a loan and repay it monthly from their salary.
             No collateral. No unnecessary documents.

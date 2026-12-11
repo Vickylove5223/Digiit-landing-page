@@ -167,7 +167,8 @@ header.top {
   position: relative;
 }
 header.top .nav {
-  width: fit-content;
+  width: min(1180px, 100% - 2.5rem);
+  justify-content: space-between;
   max-width: calc(100% - 2.5rem);
   margin: 0.9rem auto 0;
   padding: 0.4rem 0.4rem 0.4rem 1rem;
@@ -180,7 +181,7 @@ header.top .nav {
   align-items: center;
 }
 .logo img {
-  height: 28px;
+  height: 36px;
   width: auto;
 }
 .nav ul {
@@ -271,10 +272,27 @@ header.top .nav {
   padding: 0.75rem 1.75rem;
   border-radius: 999px;
   text-decoration: none;
-  transition: opacity 0.18s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(10, 14, 50, 0.28);
+  transition: transform 0.22s cubic-bezier(.2,.8,.2,1), box-shadow 0.22s;
+}
+.hero-cta-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(39, 57, 138, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
 }
 .hero-cta-primary .hero-cta-cal { width: 22px; height: 22px; flex-shrink: 0; }
-.hero-cta-primary:hover { opacity: 0.9; }
+.hero-cta-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(10, 14, 50, 0.4); }
+.hero-cta-primary:hover::after { transform: translateX(120%); }
+.hero-cta-primary:hover .hero-cta-cal { transform: rotate(-8deg) scale(1.1); }
+.hero-cta-primary .hero-cta-cal { transition: transform 0.25s; }
+.hero-cta-primary:active, .hero-cta-ghost:active { transform: translateY(0) scale(0.97); }
+.hero-cta-primary:focus-visible, .hero-cta-ghost:focus-visible { outline: 3px solid rgba(255,255,255,0.7); outline-offset: 3px; }
 .hero-cta-ghost {
   display: inline-flex;
   align-items: center;
@@ -287,9 +305,9 @@ header.top .nav {
   border-radius: 999px;
   border: 1.5px solid rgba(255,255,255,0.45);
   text-decoration: none;
-  transition: border-color 0.18s, background 0.18s;
+  transition: transform 0.22s cubic-bezier(.2,.8,.2,1), border-color 0.18s, background 0.18s, box-shadow 0.22s;
 }
-.hero-cta-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+.hero-cta-ghost:hover { transform: translateY(-3px); border-color: #fff; background: rgba(255,255,255,0.14); box-shadow: 0 10px 24px rgba(10, 14, 50, 0.3); }
 /* stacked avatar social proof */
 .hero-social-proof {
   display: inline-flex;
@@ -357,6 +375,21 @@ header.top .nav {
 .hero-split-visual { display: flex; justify-content: center; width: 100%; }
 @media (min-width: 921px) {
   .hero--split h1 span { white-space: nowrap; }
+  /* heading on the left; subtext + CTAs stacked on the right, same row */
+  .hero--split .hero-split-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+  .hero--split .hero-split-text h1 { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: clamp(2.8rem, 5vw, 4.6rem); }
+  .hero--split .hero-split-text .lead { grid-column: 2; grid-row: 1; align-self: end; margin-left: 0; margin-right: 0; max-width: 34rem; }
+  .hero--split .hero-split-text .hero-ctas { grid-column: 2; grid-row: 2; align-self: start; justify-content: flex-start; }
 }
 
 /* Two people photos meet behind the phone. They overlap at the centre and the
@@ -587,7 +620,7 @@ h1 span {
 /* hero text overrides for dark card */
 .hero h1 {
   color: #fff;
-  font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+  font-size: clamp(3.2rem, 6.5vw, 5.4rem);
 }
 .hero h1 span {
   color: #fff;
@@ -2501,8 +2534,8 @@ footer.footer-harmony {
     display: inline-flex;
   }
   header.top .nav {
-    width: auto;
-    max-width: calc(100% - 2rem);
+    width: min(1180px, 100% - 2.5rem);
+    max-width: none;
     margin: 0.75rem auto 0;
     border-radius: 999px;
     box-shadow: 0 2px 18px rgba(10, 14, 50, 0.14);
@@ -7896,3 +7929,35 @@ footer.footer-harmony {
   }
 }
 @media (prefers-reduced-motion: reduce) { .cv-item-text { animation: none; } }
+
+/* Hide header "Apply now" on small devices */
+@media (max-width: 920px) {
+  header.top .nav > a.btn { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta-primary, .hero-cta-ghost, .hero-cta-primary::after, .hero-cta-primary .hero-cta-cal { transition: none; }
+  .hero-cta-primary:hover, .hero-cta-ghost:hover { transform: none; }
+}
+
+/* Contact channels: no card background/border, divider lines between rows */
+.ct-channels { gap: 0; }
+.ct-channels > li + li { border-top: 1px solid #e6e9f2; }
+.ct-channel,
+.ct-channel:hover {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.ct-channel:hover { transform: none; }
+.ct-channel:hover .ct-channel-text strong { color: #27398a; }
+
+/* Apply page: tighter gap between the hero and the form */
+.ap-body { padding-top: clamp(1.5rem, 3vw, 2.25rem); }
+.ap-body .apply-main-layout { margin-top: 0; }
+
+/* Apply form: no tinted wrapper, outlined card instead */
+.ap-body .apply-main-layout { background: transparent; padding: 0; border-radius: 0; }
+.ap-body .contact-form { border: 1px solid #d5dbe8; box-shadow: none; }

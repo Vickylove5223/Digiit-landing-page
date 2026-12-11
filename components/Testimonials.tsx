@@ -109,13 +109,14 @@ export default function Testimonials() {
   // Auto-advance forward, paused on hover/focus and for reduced-motion users.
   useEffect(() => {
     if (isPaused) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Reduced-motion users still get the auto-advance, just without the smooth glide.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const interval = setInterval(() => {
       const el = trackRef.current
       const step = getStep()
       if (!el || !step) return
       normalise()
-      el.scrollBy({ left: step, behavior: 'smooth' })
+      el.scrollBy({ left: step, behavior: reduce ? 'auto' : 'smooth' })
     }, 4500)
     return () => clearInterval(interval)
   }, [isPaused, getStep, normalise])
@@ -143,9 +144,9 @@ export default function Testimonials() {
       className="testimonials stream-t-section"
       style={{ background: '#ffffff', backgroundColor: '#ffffff' }}
       aria-label="Customer Testimonials"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setIsPaused(true) }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setIsPaused(false) }}
+      onFocus={(e) => { if (e.target.matches(':focus-visible')) setIsPaused(true) }}
       onBlur={() => setIsPaused(false)}
     >
       <div className="wrap">

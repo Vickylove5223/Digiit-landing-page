@@ -6,8 +6,8 @@ function HeroText({ split }: { split: boolean }) {
   return (
     <>
       <h1>
-        Employee Loans,
-        <span style={split ? undefined : { whiteSpace: 'nowrap' }}>Without the Employer Risk</span>
+        Help Your Employees
+        <span style={split ? undefined : { whiteSpace: 'nowrap' }}>Borrow Easier</span>
       </h1>
       <p className="lead">
         Digiit gives your employees instant, confidential access to salary-backed loans, at zero cost and zero risk to your organization.

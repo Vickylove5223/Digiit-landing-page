@@ -110,10 +110,10 @@ export default function Problem({ showCompare, hideSlider }: { showCompare?: boo
               </div>
               <div className="with">
                 <span className="cmp-tag">With Digiit</span>
-                <p className="cmp-stat">&lt;4% <span style={{fontSize:'0.5em', fontWeight:600}}>monthly</span></p>
+                <p className="cmp-stat">3.5% <span style={{fontSize:'0.5em', fontWeight:600}}>monthly</span></p>
                 <p className="cmp-stat-sub">interest on loan</p>
                 <ul>
-                  <li><CheckIcon />Fair rates, under 4% a month</li>
+                  <li><CheckIcon />Fair rates, 3.5% a month</li>
                   <li><CheckIcon />Zero HR work, staff self-serve</li>
                   <li><CheckIcon />We fund 100%, zero balance sheet risk</li>
                   <li><CheckIcon />Private, dignified, no shaming</li>

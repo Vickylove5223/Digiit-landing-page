@@ -4,7 +4,6 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import LeadersGrid from '@/components/LeadersGrid'
 import AboutCollage from '@/components/AboutCollage'
-import CoreValues from '@/components/CoreValues'
 
 export const metadata = pageMeta({
   title: 'About Us: Reimagining Employee Financial Dignity',
@@ -111,7 +110,6 @@ export default function AboutPage() {
         {/* ================================================================
             SECTION 5: CORE VALUES
             ================================================================ */}
-        <CoreValues />
 
       </main>
       <Footer />
