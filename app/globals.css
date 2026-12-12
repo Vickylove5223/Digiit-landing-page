@@ -3157,14 +3157,25 @@ footer.footer-harmony {
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
 }
 
+@keyframes wa-toast-in {
+  from { opacity: 0; transform: translateX(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
 @media (max-width: 480px) {
   .wa-float-wrap {
-    bottom: 18px;
-    right: 18px;
+    bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+    right: max(18px, calc(env(safe-area-inset-right) + 12px));
+    left: auto;
+    max-width: calc(100vw - 24px);
   }
   .wa-float-tooltip {
+    display: block;
+    opacity: 1;
+    visibility: visible;
     font-size: 13px;
     padding: 8px 14px;
+    max-width: calc(100vw - 110px);
+    animation: wa-toast-in 0.45s ease 0.8s both;
   }
   .wa-float-btn {
     width: 48px;
@@ -8128,3 +8139,5 @@ footer.footer-harmony {
 
 /* Apply page: active tenor chip in brand red */
 .apply-split-left .apply-tenor-chip.active { background: #ef3932; border-color: #ef3932; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .wa-float-tooltip { animation: none !important; } }
