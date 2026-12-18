@@ -1,7 +1,6 @@
 'use client'
 import { withBase } from '@/lib/paths'
 import { useEffect, useRef, useState } from 'react'
-import { LOGO_SRC } from '@/lib/logo'
 
 // Fixed design canvas, scaled to whatever width it is given.
 const W = 600
@@ -26,61 +25,69 @@ function ScaleBox({ children }: { children: React.ReactNode }) {
   )
 }
 
+const ROWS = [
+  { d: '25 Nov', n: 'Adaeze Okafor', a: '₦85,000', s: 'Running Loan', k: 'ok' },
+  { d: '25 Nov', n: 'Tunde Bakare', a: '₦42,500', s: 'Liquidated', k: 'liq' },
+  { d: '25 Nov', n: 'Chioma Eze', a: '₦120,000', s: 'Running Loan', k: 'ok' },
+  { d: '25 Nov', n: 'Ibrahim Musa', a: '₦64,300', s: 'Running Loan', k: 'ok' },
+  { d: '25 Nov', n: 'Ngozi Nwosu', a: '₦38,000', s: 'Running Loan', k: 'ok' },
+  { d: '25 Nov', n: 'Seun Adeyemi', a: '₦97,750', s: 'Running Loan', k: 'ok' },
+]
+
+const Icon = ({ d }: { d: string }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+)
+
 export default function PayrollSpotlight() {
   return (
     <ScaleBox>
       <div className="pv">
-        {/* zoomed-in slice of the Digiit HR app, bleeding off the frame */}
-        <div className="pv-app">
-          <div className="pv-app__top">
-            <img className="pv-brand" src={withBase(LOGO_SRC)} alt="" width={50} height={22} />
-            <span className="pv-tab on">Overview</span>
-            <span className="pv-tab">Deductions</span>
-          </div>
+        <div className="pd">
+          <nav className="pd-rail" aria-hidden="true">
+            <img className="pd-logo" src={withBase('/brand/digiit-icon-colour.svg')} alt="" width={26} height={26} />
+            <span className="on"><Icon d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></span>
+            <span><Icon d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13" /></span>
+            <span><Icon d="M3 7h18v12H3zM3 11h18" /></span>
+            <span><Icon d="M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0" /></span>
+          </nav>
 
-          <h4 className="pv-title">Staff loans</h4>
-
-          <div className="pv-row">
-            <div className="pv-due">
-              <small>Upcoming deduction</small>
-              <b>₦7,234,456</b>
-              <span>from 24 staff salaries</span>
+          <div className="pd-main">
+            <div className="pd-top">
+              <h4>Staff loans</h4>
+              <span className="pd-chip">November payroll</span>
             </div>
-            <div className="pv-dates">
-              <div><small className="pv-dates__hd">REPAYMENT DATE</small><b className="pv-blue">Nov 25</b><span>2025 · on payday</span></div>
-            </div>
-          </div>
 
-          <div className="pv-cards">
-            <div className="pv-card pv-protect">
-              {/* decorative pattern: rings + shields */}
-              <svg className="pv-protect__art" width="190" height="120" viewBox="0 0 190 120" fill="none" aria-hidden="true">
-                <circle cx="140" cy="60" r="34" stroke="#f9b9b6" strokeWidth="1.5" />
-                <circle cx="140" cy="60" r="52" stroke="#fbd3d1" strokeWidth="1.5" />
-                <circle cx="140" cy="60" r="72" stroke="#fde6e5" strokeWidth="1.5" />
-                <path d="M140 42l14 5.5v10c0 8.6-5.9 14.8-14 17.5-8.1-2.7-14-8.9-14-17.5v-10L140 42z" fill="#ef3932" />
-                <path d="M134 59l4.5 4.5 8-8.5" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M84 22l5 2v3.6c0 3.1-2.1 5.3-5 6.3-2.9-1-5-3.2-5-6.3V24l5-2z" fill="#f9b9b6" />
-                <path d="M182 96l4 1.6v2.9c0 2.5-1.7 4.3-4 5.1-2.3-.8-4-2.6-4-5.1v-2.9l4-1.6z" fill="#f9b9b6" />
-                <circle cx="96" cy="92" r="3" fill="#fbd3d1" />
-                <circle cx="176" cy="20" r="3" fill="#fbd3d1" />
-              </svg>
-              <div className="pv-protect__body">
-                <b>Repayment protection</b>
-                <p>
-                  If a staff member leaves or misses a payment, Digiit recovers the balance from the employee.{' '}
-                  <a>View cover →</a>
-                </p>
+            <div className="pd-stats">
+              <div className="pd-stat pd-stat--hero">
+                <i className="pd-ico"><Icon d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></i>
+                <small>Upcoming deduction</small>
+                <b>₦7,234,456</b>
+                <span>24 staff salaries</span>
+              </div>
+              <div className="pd-stat">
+                <i className="pd-ico pd-ico--blue"><Icon d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4" /></i>
+                <small>Repayment date</small>
+                <b>Nov 25</b>
+                <span>On payday</span>
+              </div>
+              <div className="pd-stat">
+                <i className="pd-ico pd-ico--green"><Icon d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6zM9 12l2.2 2.2L15.5 10" /></i>
+                <small>Repayment cover</small>
+                <b className="pd-green">Protected</b>
+                <span>Digiit carries risk</span>
               </div>
             </div>
-          </div>
 
-          <div className="pv-check">
-            <div>
-              <b>November deductions ready</b>
-              <p>Review 24 staff deductions before payday. Digiit handles the rest.</p>
+            <div className="pd-table">
+              {ROWS.map(r => (
+                <div className="pd-tr" key={r.n}>
+                  <span className="pd-date">{r.d}</span>
+                  <span className="pd-name">{r.n}</span>
+                  <span className="pd-amt">{r.a}</span>
+                  <span className={`pd-pill pd-pill--${r.k}`}>{r.s}</span>
+                </div>
+              ))}
             </div>
-            <span className="pv-btn">View list</span>
           </div>
         </div>
 

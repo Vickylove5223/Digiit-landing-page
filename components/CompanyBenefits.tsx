@@ -14,11 +14,15 @@ const BG = withBase('/images/hr-payroll-bg.webp')
 
 export default function CompanyBenefits() {
   return (
-    <section className="bx" id="for-companies" aria-label="Benefits for HR and leadership">
+    <section className="hrw" id="for-companies" aria-label="Benefits for HR and leadership">
       <div className="wrap">
-        <div className="bx-head">
-          <h2>For HR &amp; leadership:<br />managing staff loans can be a mess.</h2>
-          <p>Give your staff a safety net without touching your cash or taking on risk. Digiit runs the whole thing for you.</p>
+        <div className="hrw-head">
+          <div className="hrw-head-l">
+            <h2>For HR &amp; leadership:<br />managing staff loans can be a mess.</h2>
+          </div>
+          <div className="hrw-head-r">
+            <p>Digiit runs the whole process for you, so your staff get a safety net with no cash and no risk from your company.</p>
+          </div>
         </div>
 
         <div className="bx-grid">

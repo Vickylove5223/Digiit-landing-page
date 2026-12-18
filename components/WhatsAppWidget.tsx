@@ -13,7 +13,7 @@ export default function WhatsAppWidget() {
         aria-label="Live chat with our support on WhatsApp (07086429380)"
       >
         <span className="wa-float-tooltip">
-          Live Chat with Our Support
+          Live Chat Our Support
         </span>
         <span className="wa-float-btn">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

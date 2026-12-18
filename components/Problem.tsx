@@ -91,8 +91,8 @@ export default function Problem({ showCompare, hideSlider }: { showCompare?: boo
             </svg>
             <h2>Your people are already borrowing, <br />so why not make it safer &amp; cheaper for them?</h2>
             <p className="sub">
-              When money runs out before the month does, staff turn to loan apps or ask HR for an
-              advance. Both cost your business: <mark>in focus, in time and in trust.</mark>
+              Staff turn to loan apps or ask HR for an advance when money runs out before the
+              month does. Both cost your business: <mark>in focus, in time and in trust.</mark>
             </p>
             <div className="cmp">
               <div className="without">
@@ -128,8 +128,8 @@ export default function Problem({ showCompare, hideSlider }: { showCompare?: boo
           <>
             <h2>Your people are borrowing. Make it safer &amp; cheaper.</h2>
             <p className="sub">
-              When money runs out before the month does, staff turn to loan apps or ask HR for an
-              advance. Both cost your business: in focus, in time and in trust.
+              Staff turn to loan apps or ask HR for an advance when money runs out before the
+              month does. Both cost your business: in focus, in time and in trust.
             </p>
           </>
         )}
