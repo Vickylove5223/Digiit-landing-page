@@ -50,8 +50,8 @@ export function FeaturesEmployee({ hidePanel = false }: { hidePanel?: boolean })
       <div className="wrap">
         <div className="feature feature--stack">
           <div className="feature--stack-text">
-            <h2>For employees, They need Money when life happens.</h2>
-            <p className="sub">Digiit provide fair, instant loan based on verified staff salary. No collateral, or paperwork needed.</p>
+            <h2>Employees need money when life happens.</h2>
+            <p className="sub">Digiit provides fair, instant loans based on verified staff salaries. No collateral or paperwork needed.</p>
             <ReasonsMarquee />
           </div>
           {!hidePanel && (

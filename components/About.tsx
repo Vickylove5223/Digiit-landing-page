@@ -24,11 +24,11 @@ export default function About() {
         <div className="about-box">
           <div>
             <strong>₦2.5B+</strong>
-            <span>Responsible salary loans disbursed across Nigerian organizations</span>
+            <span>Responsible salary loans disbursed across Nigerian organisations</span>
           </div>
           <div>
             <strong>40+</strong>
-            <span>Partner organizations actively trusting Digiit for their employees</span>
+            <span>Partner organisations actively trusting Digiit for their employees</span>
           </div>
           <div>
             <strong>0%</strong>

@@ -14,7 +14,7 @@ export function getWhatsAppUrl(message?: string): string {
  * Pre-configured WhatsApp URL for "Talk to sales" CTAs.
  */
 export const TALK_TO_SALES_WHATSAPP_URL = getWhatsAppUrl(
-  'Hello Digiit, I would like to talk to sales about Digiit employee loan solutions for my organization.'
+  'Hello Digiit, I would like to talk to sales about Digiit employee loan solutions for my organisation.'
 )
 
 /**

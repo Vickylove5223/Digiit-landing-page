@@ -56,8 +56,8 @@ export default function Apply() {
     <section className="apply" id="apply">
       <div className="wrap apply-grid">
         <div id="contact">
-          <h2>Partner your organization with Digiit</h2>
-          <p className="sub">Join 40+ corporates giving their teams financial freedom without lifting a finger.</p>
+          <h2>Partner your organisation with Digiit</h2>
+          <p className="sub">Join 40+ companies giving their teams financial freedom without lifting a finger.</p>
           <div className="contact">
             <a href="mailto:support@digiit.com.ng">support@digiit.com.ng</a>
             <a href="tel:+2348012345678">+234 801 234 5678</a>

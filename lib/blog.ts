@@ -40,7 +40,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Financial Wellness',
     author: {
       name: 'Ifeoluwa Ajetomobi',
-      role: 'Product Expert at FUNDit',
+      role: 'Product Expert at FundiT',
       avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqGKKyVXGh3HIbVfAQaQMK1OXaxAEricpme8wF4F0-Qg&s=10',
     },
     date: 'Oct 24, 2026',
@@ -53,7 +53,7 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           heading: 'The Mid-Month Reality in Nigeria',
           body: [
-            'Payday comes once every thirty days. Life emergencies (unexpected medical bills, urgent home repairs, school fees deadlines, and transport hikes) do not adhere to payroll schedules.',
+            'Payday comes once every thirty days. Life emergencies (unexpected medical bills, urgent home repairs, school-fee deadlines, and transport hikes) do not adhere to payroll schedules.',
             'When commercial banks require weeks of processing and physical collateral that most salary earners do not possess, employees frequently turn to quick digital loan apps out of pure desperation. Within weeks, compounding daily interest rates of 1% to 2% turn a modest ₦50,000 emergency into an unmanageable ₦180,000 debt cycle.',
           ],
           quote: 'Asking for credit to handle a legitimate family emergency is not a character flaw. It is an economic reality of modern urban life.',
@@ -92,7 +92,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'HR & Retention',
     author: {
       name: 'Ifeoluwa Ajetomobi',
-      role: 'Product Expert at FUNDit',
+      role: 'Product Expert at FundiT',
       avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqGKKyVXGh3HIbVfAQaQMK1OXaxAEricpme8wF4F0-Qg&s=10',
     },
     date: 'Oct 18, 2026',
@@ -111,8 +111,8 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           heading: 'The 23% Retention Advantage',
           body: [
-            'Data from companies that have deployed Digiit demonstrates an average 23% reduction in voluntary staff turnover within the first twelve months of rollout.',
-            'When employees know they have confidential, instant access to emergency funds backed by their salary at zero cost to their dignity, their loyalty to the organization deepens significantly.',
+            'Data from companies that have deployed Digiit demonstrate an average 23% reduction in voluntary staff turnover within the first twelve months of rollout.',
+            'When employees know they have confidential, instant access to emergency funds backed by their salary at zero cost to their dignity, their loyalty to the organisation deepens significantly.',
           ],
           quote: 'Financial wellness is no longer an optional executive perk; it is the single most requested workplace benefit across Nigerian enterprises.',
         },
@@ -139,7 +139,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Fintech & Security',
     author: {
       name: 'Ifeoluwa Ajetomobi',
-      role: 'Product Expert at FUNDit',
+      role: 'Product Expert at FundiT',
       avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqGKKyVXGh3HIbVfAQaQMK1OXaxAEricpme8wF4F0-Qg&s=10',
     },
     date: 'Oct 12, 2026',
@@ -151,14 +151,14 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           heading: 'The Vulnerability of Paper-Based Staff Loans',
           body: [
-            'In many Nigerian organizations, employee salary advance requests still travel through open email threads, printed approval memos, and shared spreadsheets. This exposes deeply personal financial details to office gossip and unauthorized staff access.',
+            'In many Nigerian organisations, employee salary advance requests still travel through open email threads, printed approval memos, and shared spreadsheets. This exposes deeply personal financial details to office gossip and unauthorized staff access.',
             'Under the NDPA, unencrypted transmission of sensitive employee identifiers (such as BVNs, bank accounts, and personal borrowing reasons) constitutes a severe data protection breach subject to heavy fines by the Nigeria Data Protection Commission (NDPC).',
           ],
         },
         {
           heading: 'The Bank-Grade Vault Architecture',
           body: [
-            'At Digiit, all employee data is encrypted at rest using 256-bit AES algorithms and transmitted through TLS 1.3 tunnels. Sensitive identifiers such as BVN are tokenized immediately upon verification.',
+            'At Digiit, all employee data is encrypted at rest using 256-bit AES algorithms and transmitted through TLS 1.3 tunnels. Sensitive identifiers such as BVN are tokenised immediately upon verification.',
             'Crucially, our system enforces complete separation between the employee’s loan reasons and their employer’s payroll administrators. HR receives only the consolidated deduction figures needed for payroll reconciliation.',
           ],
           callout: {
@@ -175,7 +175,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ],
       takeaways: [
         'Informal staff advance requests create severe legal vulnerabilities under the NDPA 2023.',
-        'Encrypted, tokenized platforms protect employees from workplace exposure and companies from regulatory fines.',
+        'Encrypted, tokenised platforms protect employees from workplace exposure and companies from regulatory fines.',
         'Digiit provides a turnkey, fully compliant lending framework audited by certified DPCOs.',
       ],
     },
@@ -188,7 +188,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Guides',
     author: {
       name: 'Ifeoluwa Ajetomobi',
-      role: 'Product Expert at FUNDit',
+      role: 'Product Expert at FundiT',
       avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqGKKyVXGh3HIbVfAQaQMK1OXaxAEricpme8wF4F0-Qg&s=10',
     },
     date: 'Oct 05, 2026',

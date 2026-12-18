@@ -76,7 +76,7 @@ export default function Footer() {
                 6, Babatunde Jose Street, Off Ademola Adetokunbo, Victoria Island, Lagos, Nigeria
               </p>
               <div className="foot-schedule">
-                <p>We open Mon–Fri: 08:00 am – 05:00 pm</p>
+                <p>We are open Mon–Fri: 08:00 am – 05:00 pm</p>
                 <p>Sat–Sun: Closed</p>
               </div>
               <div className="foot-reach">

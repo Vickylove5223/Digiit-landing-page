@@ -8141,3 +8141,73 @@ footer.footer-harmony {
 .apply-split-left .apply-tenor-chip.active { background: #ef3932; border-color: #ef3932; color: #fff; }
 
 @media (prefers-reduced-motion: reduce) { .wa-float-tooltip { animation: none !important; } }
+
+/* ==========================================================================
+   Typography scale: one size/weight for each heading level across the site.
+   Placed last; :not(#t) lifts specificity so older per-section rules lose.
+   - Home hero keeps its larger display size.
+   - Page title (h1 on inner pages) : clamp(2.4rem, 5vw, 4rem), 800
+   - Section heading (h2)           : clamp(2rem, 3.6vw, 3rem), 800
+   - Card / sub-section heading (h2): 2rem desktop, 700
+   - Subheading under a heading     : 1.15rem, 1.6 line-height
+   ========================================================================== */
+:is(.fdt-hero-h1, .contact-harmony-title, .blog-hero-title, .legal-title, .apply-split-title):not(#t) {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+:is(
+  .feature--stack h2,
+  .manifesto .cmp-note h2,
+  .staff-loan-text h2,
+  .bx-head h2,
+  .how-header h2,
+  .stream-t-header h2,
+  .faq-title,
+  .ab-head h2,
+  .fdt-lead-h2,
+  .compare-header h2,
+  .apply h2,
+  .about-text-col h2
+):not(#t) {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+:is(.ct-direct h2, .contact-form-title, .blog-featured-title, .legal-content h2):not(#t) {
+  font-weight: 700;
+}
+:is(
+  .sub,
+  .ab-head p,
+  .fdt-hero-sub,
+  .blog-hero-lead,
+  .legal-lead,
+  .contact-harmony-sub,
+  .ct-direct > p,
+  .apply-split-sub,
+  .how-header .sub,
+  .stream-t-header .sub,
+  .compare-header .sub,
+  .manifesto .cmp-note .sub,
+  .bx-head > p,
+  .faq-subtitle,
+  .contact-form-intro,
+  .apply-split-pitch p
+):not(#t) {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* Apply page: submit CTA is black */
+.apply-split-left .contact-submit-btn,
+.ap-body .contact-submit-btn {
+  background: #0b0b0f;
+  color: #fff;
+}
+.apply-split-left .contact-submit-btn:hover:not(:disabled),
+.ap-body .contact-submit-btn:hover:not(:disabled) {
+  background: #25252d;
+}

@@ -39,7 +39,7 @@ export default function Messy() {
               <path d="M20 20l2.8 2.8M29.2 29.2L32 32M20 32l2.8-2.8M29.2 22.8L32 20" />
             </svg>
             <h3>Zero Cost &amp; Zero Risk</h3>
-            <p>No fees, no balance sheet impact, no liability. We fund 100% of loans via licensed partners.</p>
+            <p>No fees, no balance-sheet impact, no liability. We fund 100% of loans via licensed partners.</p>
           </div>
           <div>
             <svg className="messy-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -58,7 +58,7 @@ export default function Messy() {
               <path d="M20 44h12" />
             </svg>
             <h3>Boost Retention &amp; Productivity</h3>
-            <p>Financial wellness is #1 requested benefit in Nigeria. Reduce attrition by up to 23%.</p>
+            <p>Financial wellness is the #1 requested benefit in Nigeria. Reduce attrition by up to 23%.</p>
           </div>
           <div>
             <svg className="messy-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

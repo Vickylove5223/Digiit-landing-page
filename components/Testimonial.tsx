@@ -16,7 +16,7 @@ export default function Testimonial() {
           </div>
         </div>
         <div className="quote-side">
-          <h3>Join 40+ corporates</h3>
+          <h3>Join 40+ companies</h3>
           <p>Companies across Nigeria use Digiit to create financial peace of mind for their staff, without lifting a finger.</p>
           <a className="btn btn-primary" href="#apply">Apply now</a>
         </div>

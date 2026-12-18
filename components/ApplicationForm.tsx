@@ -572,11 +572,11 @@ export default function ApplicationForm() {
 
                 <div className="contact-field">
                   <label htmlFor="usr-partnerStatus">
-                    Is your organization already on Digiit?
+                    Is your organisation already on Digiit?
                   </label>
                   <select id="usr-partnerStatus" name="partnerStatus" required className="contact-select" defaultValue="Yes, my company is already registered">
                     <option value="Yes, my company is already registered">Yes, my company is already registered</option>
-                    <option value="Not sure, please verify with my HR">Not sure, please verify with my HR</option>
+                    <option value="Not sure, please verify with my HR team">Not sure, please verify with my HR team</option>
                     <option value="No, please help partner my employer with Digiit">No, please help partner my employer with Digiit</option>
                   </select>
                 </div>

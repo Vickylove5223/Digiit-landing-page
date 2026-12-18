@@ -120,7 +120,7 @@ export default function ContactForm() {
       details.push({ label: 'Phone Number', value: submittedData.phone })
     }
     if (submittedData.company) {
-      details.push({ label: 'Organization', value: submittedData.company })
+      details.push({ label: 'Company', value: submittedData.company })
     }
     details.push({ label: 'Status', value: 'Received & Logged' })
     return details

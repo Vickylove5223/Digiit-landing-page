@@ -10,7 +10,7 @@ function HeroText({ split }: { split: boolean }) {
         <span style={split ? undefined : { whiteSpace: 'nowrap' }}>Borrow Easier</span>
       </h1>
       <p className="lead">
-        Digiit gives your employees instant, confidential access to salary-backed loans, at zero cost and with zero risk to your organization.
+        Digiit gives your employees instant, confidential access to salary-backed loans, at zero cost and with zero risk to your organisation.
       </p>
       <div className="hero-ctas">
         <a href={withBase('/apply?mode=employer')} className="hero-cta-primary">

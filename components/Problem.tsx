@@ -89,7 +89,7 @@ export default function Problem({ showCompare, hideSlider }: { showCompare?: boo
               <ellipse cx="23" cy="14.5" rx="12.5" ry="9" fill="#ef3932" />
               <ellipse cx="18" cy="11" rx="4.5" ry="2.6" fill="#fff" opacity="0.55" />
             </svg>
-            <h2>Your people are already borrowing, <br />why not make it safe &amp; cheaper for them.</h2>
+            <h2>Your people are already borrowing, <br />so why not make it safer &amp; cheaper for them?</h2>
             <p className="sub">
               When money runs out before the month does, staff turn to loan apps or ask HR for an
               advance. Both cost your business: <mark>in focus, in time and in trust.</mark>
@@ -115,7 +115,7 @@ export default function Problem({ showCompare, hideSlider }: { showCompare?: boo
                 <ul>
                   <li><CheckIcon />Fair rates, 3.5% a month</li>
                   <li><CheckIcon />Zero HR work, staff self-serve</li>
-                  <li><CheckIcon />We fund 100%, zero balance sheet risk</li>
+                  <li><CheckIcon />We fund 100%, zero balance-sheet risk</li>
                   <li><CheckIcon />Private, dignified, no shaming</li>
                   <li><CheckIcon />Calm, focused, happier people</li>
                   <li><CheckIcon />A benefit that keeps your best staff</li>
@@ -126,7 +126,7 @@ export default function Problem({ showCompare, hideSlider }: { showCompare?: boo
           </div>
         ) : (
           <>
-            <h2>Your people are borrowing. Make it safe &amp; cheaper.</h2>
+            <h2>Your people are borrowing. Make it safer &amp; cheaper.</h2>
             <p className="sub">
               When money runs out before the month does, staff turn to loan apps or ask HR for an
               advance. Both cost your business: in focus, in time and in trust.

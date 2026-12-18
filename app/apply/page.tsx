@@ -5,7 +5,7 @@ import ApplicationForm from '@/components/ApplicationForm'
 export const metadata = pageMeta({
   title: 'Apply for a Salary-Backed Loan or Partner With Us',
   description:
-    'Apply for a salary-backed loan or register your organization as a corporate partner with Digiit. Fast, confidential, and 100% compliant.',
+    'Apply for a salary-backed loan or register your organisation as a corporate partner with Digiit. Fast, confidential, and 100% compliant.',
   path: '/apply',
   ogTitle: 'Apply Now | Digiit',
   ogDescription:

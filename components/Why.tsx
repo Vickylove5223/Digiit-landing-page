@@ -5,7 +5,7 @@ export default function Why() {
 <div className="why-list">
           <div>
             <h3>Zero Cost &amp; Zero Risk</h3>
-            <p>No fees, no balance sheet impact, no liability. We fund 100% of loans via licensed partners.</p>
+            <p>No fees, no balance-sheet impact, no liability. We fund 100% of loans via licensed partners.</p>
           </div>
           <div>
             <h3>Zero Admin Burden</h3>
@@ -13,7 +13,7 @@ export default function Why() {
           </div>
           <div>
             <h3>Boost Retention &amp; Productivity</h3>
-            <p>Financial wellness is #1 requested benefit in Nigeria. Reduce attrition by up to 23%.</p>
+            <p>Financial wellness is the #1 requested benefit in Nigeria. Reduce attrition by up to 23%.</p>
           </div>
           <div>
             <h3>Secure &amp; Compliant</h3>

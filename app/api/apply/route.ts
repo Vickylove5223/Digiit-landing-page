@@ -20,7 +20,7 @@ const TIMELINE = [
 ] as const
 const PARTNER = [
   'Yes, my company is already registered',
-  'Not sure, please verify with my HR',
+  'Not sure, please verify with my HR team',
   'No, please help partner my employer with Digiit',
 ] as const
 
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
     const employer = cleanLine(body.employer, 160)
     const salaryRange = cleanLine(body.salaryRange, 40)
     const purpose = cleanLine(body.purpose, 120)
-    const partnerStatus = oneOf(body.partnerStatus, PARTNER) ?? 'Not sure, please verify with my HR'
+    const partnerStatus = oneOf(body.partnerStatus, PARTNER) ?? 'Not sure, please verify with my HR team'
     const loanAmount = cleanNumber(body.loanAmount, 100_000, 50_000_000)
     const tenor = cleanNumber(body.tenor, 1, 24)
 

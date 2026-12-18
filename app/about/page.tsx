@@ -99,7 +99,7 @@ export default function AboutPage() {
                 </h2>
               </div>
               <div className="fdt-lead-desc-col">
-                <p>We are proud to have a team of experienced and dedicated leaders who are committed to exceptional service</p>
+                <p>We are proud to have a team of experienced and dedicated leaders who are committed to exceptional service.</p>
               </div>
             </header>
 

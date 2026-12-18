@@ -103,7 +103,7 @@ export default async function SinglePostPage({ params }: PageProps) {
             <img src={post.author.avatar} alt="" width={40} height={40} />
             <div>
               <strong>{post.author.name}</strong>
-              <span className="art-meta-date">Product Expert at FUNDiT</span>
+              <span className="art-meta-date">Product Expert at FundiT</span>
             </div>
           </div>
           <ShareButtons title={post.title} path={`/blog/${post.slug}`} />

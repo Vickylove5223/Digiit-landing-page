@@ -68,7 +68,7 @@ export default function PayrollSpotlight() {
               <div className="pv-protect__body">
                 <b>Repayment protection</b>
                 <p>
-                  If a staff member leaves or misses payment, Digiit recovers the balance from the employee.{' '}
+                  If a staff member leaves or misses a payment, Digiit recovers the balance from the employee.{' '}
                   <a>View cover →</a>
                 </p>
               </div>
